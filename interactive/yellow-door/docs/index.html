@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
 <title>The Yellow Door — Inpatient Corridors</title>
-<link rel="stylesheet" href="style.css?v=20261019-artist-products">
+<link rel="stylesheet" href="style.css?v=story-first-manga-3">
 <script defer src="../../../assets/pixie.js?v=20261004-2"></script>
 
 <link rel="canonical" href="https://ibloud.github.io/inpatient-corridors-review/interactive/yellow-door/docs/">
@@ -25,16 +25,16 @@
 <main class="shell">
 <header>
 <p class="eyebrow">INPATIENT CORRIDORS · ALPHA</p>
-<h1>The Yellow Door</h1>
-<p class="intro">A 15–20 minute interactive narrative about uncertainty, participation, support, and process.</p>
-<section class="pilot-context" aria-labelledby="pilot-context-title">
-<h2 id="pilot-context-title">Independent pilot / development reference</h2>
+<h1>The <em>Yellow Door</em></h1>
+<p class="intro">A 15–20 minute interactive narrative about uncertainty, participation, support, and process.</p><nav class="yellow-nav" aria-label="Story navigation"><a href="#game">Play the story</a><a href="https://loptr-lab.github.io/pay-it-forward/adventure/atlas/">Adventure Atlas</a><a href="https://ibloud.github.io/sitemap/">World Map</a><a href="../../">Project home</a></nav>
+<details class="pilot-context" aria-labelledby="pilot-context-title">
+<summary id="pilot-context-title">Independent pilot / development reference</summary>
 <p><strong>The Yellow Door is a separate, self-contained pilot.</strong> It is not part of NOT A TOY, FILTHY YUCK!, or their lore. This pilot was built to learn how Ink can be integrated, how the browser runtime presents choices and endings, and how optional discovery/support can stay separate from a narrative.</p>
 <p>The NOT A TOY phase is a separate project with its own documented lore sources and narrative direction. Yellow Door is referenced here only as a technical/design learning artifact—not a story bridge, sequel, shared universe, or prerequisite. The separate NOT A TOY visual test is a browser prototype; its Ink source remains separately maintained. Compiler validation and production Ink runtime integration are still pending.</p>
 <p><strong>Explore the wider adventure atlas:</strong> The separate Play It Forward narrative reuses the Yellow Door as a fictional navigation threshold. Its optional Derry review route and listening route remain independent, with no shared story state or lore. This pilot’s original Ink choices and endings are unchanged.</p>
 <p class="pilot-links"><a href="https://loptr-lab.github.io/pay-it-forward/adventure/atlas/">Adventure Atlas</a> · <a href="https://ibloud.github.io/sitemap/">Loptr Lab world map</a> · <a href="https://github.com/ibloud/sewers-and-shadows-bot/blob/main/docs/CHAPTER-REVIEW.md">Derry development review (not a verified playable release)</a></p>
 <p class="pilot-links"><a href="NOT-A-TOY-INK-ADVENTURE.md">NOT A TOY adventure brief</a> · <a href="../story/not-a-toy-ink-adventure.ink">NOT A TOY Ink source draft</a> · <a href="../../not-a-toy/">NOT A TOY visual test</a> · <a href="NOT-A-TOY-SOURCE-LEDGER.md">NOT A TOY source ledger</a> · <a href="../../">Break the Grid project</a> · <a href="../">Interactive Narrative Track</a> · <a href="https://github.com/ibloud/inpatient-corridors-review">Yellow Door pilot source repository</a></p>
-</section>
+</details>
 </header>
 
 <div class="experience">
@@ -144,7 +144,7 @@
       show("Runtime error: Ink browser runtime loaded, but inkjs.Story is unavailable.");
       return;
     }
-    loadScript("app.js?v=20261019-artist-products", "Yellow Door application", function () {
+    loadScript("app.js?v=story-first-manga-3", "Yellow Door application", function () {
       if (typeof window.startYellowDoor !== "function") {
         show("Runtime error: Yellow Door application loaded, but its startup function is unavailable.");
       }
