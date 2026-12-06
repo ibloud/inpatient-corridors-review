@@ -113,7 +113,17 @@ function renderOpening() {
   const note = document.createElement("p");
   note.className = "story-line";
   note.textContent = "Begin in the corridor, or explore the six optional visual encounters first. Both routes open the same independent Ink story. Neither requires a purchase, account or music playback.";
-  storyContainer.append(title, note);
+  const art = document.createElement("figure");
+  art.className = "yellow-manga";
+  const img = document.createElement("img");
+  img.src = "images/yellow-door-threshold.webp";
+  img.alt = "Violet, a Black woman in a dark Victorian gown, reaches toward the viewer beside an open doorway and musical imagery.";
+  img.width = 1000; img.height = 1250; img.decoding = "async";
+  const cap = document.createElement("figcaption");
+  cap.textContent = "The Yellow Door · manga concept for the fictional threshold, not a literal scene from this independent pilot.";
+  img.addEventListener("error", function () { art.hidden = true; });
+  art.append(img, cap);
+  storyContainer.append(title, note, art);
   const play = document.createElement("button");
   play.type = "button";
   play.className = "choice choice-primary";
