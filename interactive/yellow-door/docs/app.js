@@ -93,6 +93,42 @@ function addMusicLinks(parent) {
   parent.appendChild(links);
 }
 
+function addPhotoFallback(photo) {
+  photo.addEventListener("error", function () {
+    if (photo.dataset.failed) return;
+    photo.dataset.failed = "true";
+    const message = document.createElement("p");
+    message.className = "photo-fallback";
+    message.textContent = "Photograph unavailable. " + photo.alt;
+    photo.replaceWith(message);
+  });
+}
+
+function renderOpening() {
+  storyContainer.replaceChildren();
+  choicesContainer.replaceChildren();
+  errorContainer.hidden = true;
+  const title = document.createElement("h2");
+  title.textContent = "A door. A notice. Three people.";
+  const note = document.createElement("p");
+  note.className = "story-line";
+  note.textContent = "Begin in the corridor, or explore the six optional visual encounters first. Both routes open the same independent Ink story. Neither requires a purchase, account or music playback.";
+  storyContainer.append(title, note);
+  const play = document.createElement("button");
+  play.type = "button";
+  play.className = "choice choice-primary";
+  play.textContent = "Enter the corridor";
+  play.addEventListener("click", startInkStory);
+  const photos = document.createElement("button");
+  photos.type = "button";
+  photos.className = "choice";
+  photos.textContent = "Explore the optional photographs";
+  photos.addEventListener("click", function () { musicIndex = 0; renderMusicEncounter(); });
+  choicesContainer.append(play, photos);
+  started = true;
+  if (bootTimer) { window.clearTimeout(bootTimer); bootTimer = null; }
+}
+
 function renderMusicEncounter() {
   const encounter = musicEncounters[musicIndex];
   storyContainer.innerHTML = "";
@@ -121,6 +157,7 @@ function renderMusicEncounter() {
   photo.src = "images/" + encodeURIComponent(encounter.photo);
   photo.alt = encounter.alt;
   photo.loading = "lazy";
+  addPhotoFallback(photo);
 
   const source = document.createElement("p");
   source.className = "encounter-source";
@@ -235,6 +272,7 @@ function renderPromo() {
   photo.className = "encounter-photo";
   photo.src = "images/" + encodeURIComponent("1790436993111_instaPV(1).jpg");
   photo.alt = "Sepia-toned image of a figure with a skull-like face and a jacket standing in a doorway beneath a speech bubble.";
+  addPhotoFallback(photo);
   const credit = document.createElement("p");
   credit.className = "encounter-source";
   credit.textContent = "Photo: Ren’s Instagram, ‘Oh we do like to be beside the sea side.’ Post credits: @jakewiiliams, @spaaaacey, @chloeimbach.";
@@ -294,7 +332,18 @@ function continueStory(shouldScroll) {
     }
   }
 
-  story.currentChoices.forEach(function (choice) {
+  const available = story.currentChoices;
+  const primary = available.slice(0, 3);
+  const remaining = available.slice(3);
+  let extra;
+  if (remaining.length) {
+    extra = document.createElement("details");
+    extra.className = "secondary-choices";
+    const summary = document.createElement("summary");
+    summary.textContent = "Other choices (" + remaining.length + ")";
+    extra.append(summary);
+  }
+  available.forEach(function (choice) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "choice";
@@ -311,8 +360,9 @@ function continueStory(shouldScroll) {
         console.error(error);
       }
     });
-    choicesContainer.appendChild(button);
+    (primary.includes(choice) ? choicesContainer : extra).appendChild(button);
   });
+  if (extra) choicesContainer.appendChild(extra);
 
   updateStats();
 
@@ -345,7 +395,7 @@ function startInkStory() {
   storyContainer.innerHTML = "";
   choicesContainer.innerHTML = "";
   errorContainer.hidden = false;
-  errorContainer.textContent = "The six encounters are complete. Opening the corridor…";
+  errorContainer.textContent = "Opening the corridor…";
 
   fetch("../story/yellow-door-alpha.json?v=20260926-1", {cache: "no-store"})
     .then(function (response) {
@@ -378,7 +428,7 @@ function startYellowDoor() {
     if (!started) fail("The Yellow Door is taking too long to start. Try Reload, or open this page with ?debug=1.");
   }, 8000);
 
-  renderMusicEncounter();
+  renderOpening();
 }
 
 window.startYellowDoor = startYellowDoor;
