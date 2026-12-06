@@ -40,7 +40,10 @@ test('credits preview is visible outside the setup disclosure and preserves the 
 });
 test('a real Ink ending offers both products only after the optional-page choice',async()=>{
   const dom=boot(),w=dom.window,d=w.document;
-  d.querySelector('#choices button:last-child').click();
+  assert.ok(fs.statSync(base+'docs/images/yellow-door-threshold.webp').size>0);
+  assert.match(d.querySelector('.yellow-manga img').getAttribute('src'),/yellow-door-threshold\.webp$/);
+  assert.equal(d.querySelector('#choices .choice-primary').textContent,'Enter the corridor');
+  d.querySelector('#choices .choice-primary').click();
   await new Promise(resolve=>setImmediate(resolve));
   assert.ok(d.querySelector('.story-line'));
   let count=0;
@@ -52,6 +55,20 @@ test('a real Ink ending offers both products only after the optional-page choice
   assert.equal(d.querySelectorAll('#story .product-cart-link').length,0);
   d.querySelector('#choices button').click();
   assert.equal(d.querySelectorAll('#story .product-cart-link').length,2);
+  assert.equal(d.getElementById('error').hidden,true);
+  dom.window.close();
+});
+
+test('optional photograph route retains skip and opens the same Ink story',async()=>{
+  const dom=boot(),d=dom.window.document;
+  d.querySelector('#choices button:last-child').click();
+  assert.ok(d.querySelector('.encounter-photo'));
+  assert.match(d.querySelector('#choices button:last-child').textContent,/Skip the visuals/);
+  d.querySelector('#choices button:last-child').click();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.ok(d.querySelector('.story-line'));
+  assert.ok(d.querySelectorAll('#choices > button').length<=3);
+  assert.ok([...d.querySelectorAll('#choices .step-aside-choices button')].some(b=>/Ignore it/.test(b.textContent)));
   assert.equal(d.getElementById('error').hidden,true);
   dom.window.close();
 });

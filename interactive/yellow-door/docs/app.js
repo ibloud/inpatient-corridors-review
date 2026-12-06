@@ -343,8 +343,13 @@ function continueStory(shouldScroll) {
   }
 
   const available = story.currentChoices;
-  const primary = available.slice(0, 3);
-  const remaining = available.slice(3);
+  const isStepAside = choice => /^(Ignore it|Leave the conversation|Continue alone|Keep walking|Turn back)/i.test(choice.text);
+  const asideChoices = available.filter(isStepAside);
+  const primary = available.filter(choice => !isStepAside(choice)).slice(0, 3);
+  const remaining = available.filter(choice => !primary.includes(choice) && !asideChoices.includes(choice));
+  const aside = document.createElement("div");
+  aside.className = "step-aside-choices";
+  aside.setAttribute("aria-label", "Step away or continue independently");
   let extra;
   if (remaining.length) {
     extra = document.createElement("details");
@@ -370,9 +375,10 @@ function continueStory(shouldScroll) {
         console.error(error);
       }
     });
-    (primary.includes(choice) ? choicesContainer : extra).appendChild(button);
+    (primary.includes(choice) ? choicesContainer : asideChoices.includes(choice) ? aside : extra).appendChild(button);
   });
   if (extra) choicesContainer.appendChild(extra);
+  if (asideChoices.length) choicesContainer.appendChild(aside);
 
   updateStats();
 
@@ -391,6 +397,11 @@ function continueStory(shouldScroll) {
     promo.textContent = "Open optional music and video page";
     promo.addEventListener("click", renderPromo);
     choicesContainer.appendChild(promo);
+    const restart = document.createElement("button");
+    restart.type = "button"; restart.className = "choice";
+    restart.textContent = "Return to the opening";
+    restart.addEventListener("click", renderOpening);
+    choicesContainer.appendChild(restart);
   }
 
   errorContainer.hidden = true;
