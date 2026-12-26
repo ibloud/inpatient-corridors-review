@@ -1,33 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ic-review ic-shared">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mentor / Advisor Review — Break the Grid</title>
 
-<style>
-:root{--bg:#0d0d0d;--surface:#181818;--border:#2a2a2a;--text:#f0f0f0;--muted:#999;--dim:#666;--red:#c0392b;--redbg:#1a0a08}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-a{color:inherit}.page{max-width:900px;margin:auto;padding:0 1.25rem 5rem}header{padding:3rem 0 2rem;border-bottom:2px solid var(--red)}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;margin:0 0 .75rem}h2{font-size:1.25rem;border-left:3px solid var(--red);padding-left:.75rem;margin:2.5rem 0 1rem}h3{margin:.2rem 0 .4rem;color:#fff}p{color:var(--muted);max-width:70ch}.kicker{color:var(--red);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.altitude{display:inline-block;margin-top:1rem;padding:.45rem .7rem;background:var(--redbg);border:1px solid #5a1a12;border-radius:4px;color:#e6a29a;font-size:.8rem}.panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem;margin:1rem 0}.notice{border-left:3px solid var(--red)}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.choice{background:#111;border:1px solid var(--border);border-radius:6px;padding:1rem;text-align:left;color:var(--text);cursor:pointer}.choice:hover,.choice.selected{border-color:var(--red)}.choice small{display:block;color:var(--muted);margin-top:.25rem}.choice input{position:absolute;opacity:0}.track{display:none}.track.active{display:block}.track-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.track-card{background:#111;border:1px solid var(--border);border-radius:6px;padding:1rem}.mode{font-size:.68rem;color:var(--red);font-weight:700;letter-spacing:.1em;text-transform:uppercase}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:1rem}.btn{display:inline-block;border:1px solid var(--border);background:transparent;border-radius:4px;padding:.7rem 1rem;text-decoration:none;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}.btn.primary{background:var(--red);border-color:var(--red);color:#fff}.btn:hover{border-color:var(--red)}.question{margin:1.2rem 0}.question label{display:block;color:#ddd;font-weight:600;margin-bottom:.5rem}.question textarea,.question input,.question select{width:100%;background:#0d0d0d;border:1px solid var(--border);border-radius:5px;color:#eee;padding:.75rem;font:inherit}.question textarea{min-height:100px;resize:vertical}.feedback{display:none}.feedback.active{display:block}.route-list{margin:.5rem 0 0;padding-left:1.2rem;color:var(--muted)}.route-list li{margin:.3rem 0}.muted{color:var(--dim);font-size:.82rem}.back{margin-top:2rem}.status{min-height:1.4em;color:#c9c9c9;font-size:.85rem}.footer{border-top:1px solid var(--border);margin-top:3rem;padding-top:1rem;color:var(--dim);font-size:.8rem}
-</style>
-<link rel="stylesheet" href="../assets/interface.css">
 
-<link rel="canonical" href="https://ibloud.github.io/inpatient-corridors-review/review/">
+
+
+<link rel="canonical" href="https://ceo.loptrlab.com/inpatient-corridors-review/review/">
 <meta name="description" content="An interactive review path for mentors, advisors, and qualified collaborators evaluating Break the Grid.">
 <meta property="og:title" content="Mentor / Advisor Review — Break the Grid">
 <meta property="og:description" content="An interactive review path for mentors, advisors, and qualified collaborators evaluating Break the Grid.">
-<meta property="og:url" content="https://ibloud.github.io/inpatient-corridors-review/review/">
+<meta property="og:url" content="https://ceo.loptrlab.com/inpatient-corridors-review/review/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Break the Grid">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Mentor / Advisor Review — Break the Grid">
 <meta name="twitter:description" content="An interactive review path for mentors, advisors, and qualified collaborators evaluating Break the Grid.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Mentor / Advisor Review — Break the Grid", "url": "https://ibloud.github.io/inpatient-corridors-review/review/", "description": "An interactive review path for mentors, advisors, and qualified collaborators evaluating Break the Grid."}</script>
-<script type="application/ld+json" id="site-breadcrumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Break the Grid","item":"https://ibloud.github.io/inpatient-corridors-review/"},{"@type":"ListItem","position":2,"name":"Mentor / Advisor Review","item":"https://ibloud.github.io/inpatient-corridors-review/review/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Mentor / Advisor Review — Break the Grid", "url": "https://ceo.loptrlab.com/inpatient-corridors-review/review/", "description": "An interactive review path for mentors, advisors, and qualified collaborators evaluating Break the Grid."}</script>
+<script type="application/ld+json" id="site-breadcrumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Break the Grid","item":"https://ceo.loptrlab.com/inpatient-corridors-review/"},{"@type":"ListItem","position":2,"name":"Mentor / Advisor Review","item":"https://ceo.loptrlab.com/inpatient-corridors-review/review/"}]}</script>
+<link rel="stylesheet" href="../assets/interface.css?v=20261226-access">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<nav class="return-nav" aria-label="Project navigation"><a href="../">← Break the Grid</a><a href="../VARIANT-RULES.html">Rules</a><a href="../interactive/">Learning track</a></nav>
+<nav class="project-nav" aria-label="Project navigation"><a href="../">Break the Grid</a><a href="../corridors/">Play Corridors</a><a href="../interactive/yellow-door/docs/">Yellow Door</a><a href="../review/" aria-current="page">Guided review</a></nav>
+<nav class="return-nav" aria-label="Page shortcuts"><a href="../VARIANT-RULES.html">Rules</a><a href="../interactive/">Learning track</a></nav>
 <main class="page" id="main" tabindex="-1">
 <header>
 <div class="kicker">Loptr Lab · Break the Grid</div>
@@ -37,7 +35,7 @@ a{color:inherit}.page{max-width:900px;margin:auto;padding:0 1.25rem 5rem}header{
 </header>
 
 <section class="panel notice">
-<h2 style="margin-top:0">You don't need to know what you are supposed to think.</h2>
+<h2 class="no-top-margin">You don't need to know what you are supposed to think.</h2>
 <p>This page is designed to let your response determine the review path. Choose what you are interested in, what you are willing to examine, or simply where something caught your attention. You can change paths at any time.</p>
 <p><strong>The request is not "approve this."</strong> We are looking for observations, questions, boundaries, contradictions, and things that should be tested next.</p>
 </section>
@@ -45,7 +43,7 @@ a{color:inherit}.page{max-width:900px;margin:auto;padding:0 1.25rem 5rem}header{
 <details class="background">
 <summary>Paid expert review: scope, compensation &amp; sequence</summary>
 <div class="disclosure-content">
-<h2 style="margin-top:0">How this review round works</h2>
+<h2 class="no-top-margin">How this review round works</h2>
 <p><strong>This is paid expert review, not an open-ended volunteer request.</strong> Each reviewer will receive a written scope before beginning, including the lane being reviewed, the questions to examine, what evidence or experience is relevant, the expected deliverable, time boundary, compensation, and how the feedback will be used.</p>
 <p><strong>First gates:</strong> Safety / community care and Accessibility. The accessibility lane should include relevant lived experience where possible; the safety lane should be reviewed by someone qualified to stress-test participatory consent, boundaries, facilitation, and community-care assumptions.</p>
 <p><strong>In parallel:</strong> Rights / provenance can proceed as document review. <strong>Next:</strong> Game / system design and Participant / host experience. <strong>Then:</strong> Replication / facilitation. <strong>Last:</strong> Claims / evidence.</p>
