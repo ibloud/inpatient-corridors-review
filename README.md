@@ -74,6 +74,10 @@ Chris is not being asked to take a position on another artist, endorse a finishe
 
 A response from one artist never supplies permission for another artist's contribution.
 
+## Johnson — production tutor character and product plan
+
+[Read Johnson’s character sheet and staged product plan](johnson/index.html). This is a production reference for an independent music-learning persona, grounded in the current Tarantula scripted tutor and the separate PIXIE private-workflow companion. It does not change the Corridor story, rules, historical artist participation boundaries, or any runtime integration.
+
 ## Proposed pilot
 
 - A 15–20 minute browser scenario using original Loptr Lab mechanics and art

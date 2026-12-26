@@ -16,7 +16,7 @@ function walk(dir) {
 const files=walk(root), pages=files.filter(file=>file.endsWith('.html'));
 test('all authored pages use one versioned authoritative stylesheet, without runtime style injection',()=>{
   assert.deepEqual(files.filter(file=>file.endsWith('.css')), [css]);
-  assert.equal(pages.length,25);
+  assert.equal(pages.length,26);
   for(const file of pages){
     const {document:d}=new JSDOM(fs.readFileSync(file,'utf8')).window;
     const links=[...d.querySelectorAll('link[rel="stylesheet"]')];
@@ -56,4 +56,21 @@ test('canonical, OpenGraph and sitemap agree on the redirected public host',()=>
   }
   const actual=[...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
   assert.deepEqual(actual.sort(),urls.sort());
+});
+
+test('Johnson character and product plan remains discoverable and separate from the game and provider runtime',()=>{
+  const html=fs.readFileSync(path.join(root,'johnson/index.html'),'utf8');
+  const {document:d}=new JSDOM(html).window;
+  assert.equal(d.querySelectorAll('h1').length,1);
+  assert.equal(d.querySelector('h1').textContent,'Johnson');
+  for(const id of ['character','roles','plan','access','sources']) assert.ok(d.getElementById(id),id);
+  assert.equal(d.querySelectorAll('form, audio, video, iframe, input').length,0);
+  assert.deepEqual([...d.querySelectorAll('script[src]')].map(s=>s.getAttribute('src')),['../assets/pixie.js?v=20261004-2']);
+  assert.match(d.body.textContent,/Planned, not a released integration/);
+  assert.match(d.body.textContent,/manual device action/);
+  assert.match(d.body.textContent,/fictional narrative and the practical tutor stay distinct/);
+  for(const from of ['index.html','interactive/index.html']){
+    const source=new JSDOM(fs.readFileSync(path.join(root,from),'utf8')).window.document;
+    assert.ok([...source.querySelectorAll('a[href]')].some(a=>path.resolve(path.dirname(path.join(root,from)),a.getAttribute('href'))===path.join(root,'johnson')),from);
+  }
 });
