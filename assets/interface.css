@@ -973,3 +973,13 @@ textarea:focus-visible, input:focus-visible, select:focus-visible {
   html { scroll-behavior: auto !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Johnson character sheet: preserve the supplied square image and live text. */
+html.ic-shared .johnson-hero { display: grid; grid-template-columns: minmax(0,1fr); gap: 1.5rem; align-items: start; }
+html.ic-shared .johnson-hero > * { min-width: 0; }
+html.ic-shared .johnson-portrait { margin: 0; max-width: 18.75rem; }
+html.ic-shared .johnson-portrait img { display: block; width: 100%; height: auto; border-radius: 8px; }
+html.ic-shared .johnson-portrait figcaption { font-size: 1rem; line-height: 1.7; margin-top: .75rem; }
+@media screen and (min-width: 52rem) {
+  html.ic-shared .johnson-hero { grid-template-columns: minmax(0,1fr) minmax(0,18.75rem); gap: 2rem; }
+}
