@@ -19,6 +19,10 @@ Use the current contribution entry in README and the local contribution policy w
 record ideas as proposals, not automatic assignments. Identify exact source conflicts and
 preserve behavior; do not invent precedence or relax a hold.
 
+## Visual continuity
+
+Follow [DESIGN-NOTES.md](DESIGN-NOTES.md). Keep `assets/interface.css` as the single stylesheet, the four project-navigation destinations, page-specific shortcuts, and distinct game/print treatments; keep canonical metadata and the sitemap aligned with the observed public host.
+
 ## Existing work
 
 Existing [journal-listing PR #40](https://github.com/ibloud/inpatient-corridors-review/pull/40) is separate; preserve current independent direction and archive history.

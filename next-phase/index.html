@@ -1,64 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ic-next-phase">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Next Phase — Release Architecture · Loptr Lab</title>
 
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0d0d0d;--surface:#181818;--border:#2a2a2a;--text:#f0f0f0;--muted:#999;--dim:#666;--red:#c0392b;--red-bg:#1a0a08}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
-.page{max-width:980px;margin:0 auto;padding:0 1.5rem 4rem}
-header{text-align:center;padding:3.5rem 0 2rem}
-h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;color:#fff;margin-bottom:.65rem}
-.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700}
-.lede{max-width:700px;margin:1rem auto;color:var(--muted);font-size:1.05rem}
-.rule{border:0;border-top:2px solid var(--red);margin:0 auto 2rem}
-h2{font-size:1.2rem;color:#fff;margin:2.6rem 0 .9rem;padding-left:.85rem;border-left:3px solid var(--red)}
-p{max-width:72ch;color:var(--muted);margin-bottom:1rem}
-strong{color:var(--text)}
-blockquote{margin:1.25rem 0;padding:1rem 1.25rem;background:var(--surface);border-left:3px solid var(--red);color:#ccc;font-style:italic}
-.note{padding:1rem 1.2rem;background:var(--surface);border:1px solid var(--border);border-radius:6px;margin:1rem 0;color:var(--muted);font-size:.9rem}
-.timeline{display:grid;gap:8px;margin:1rem 0}
-.beat{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:.85rem 1rem}
-.num{color:var(--red);font-weight:800;font-size:.8rem}
-.role{color:#ddd;font-size:.92rem}
-.time{color:var(--dim);font-variant-numeric:tabular-nums;font-size:.82rem}
-.beat.long{border-left:3px solid var(--red)}
-.map{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1rem 0}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:1rem}
-.card .tag{font-size:.7rem;color:var(--red);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
-.card h3{font-size:.95rem;color:#fff;margin:.35rem 0}
-.card p{font-size:.84rem;margin:0;line-height:1.5}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:1rem 0}
-.step{background:var(--surface);border:1px solid var(--border);padding:1rem;border-radius:5px}
-.step b{display:block;color:var(--red);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.3rem}
-.step span{color:#ddd;font-size:.9rem}
-ul{margin:.5rem 0 1.2rem 1.2rem;color:var(--muted)}
-li{margin:.35rem 0}
-footer{margin-top:3rem;border-top:1px solid var(--border);padding-top:1.25rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-footer a,footer span{font-size:.8rem;color:var(--dim)}
-a{color:#bbb}a:hover{color:#fff}
-@media(max-width:650px){.beat{grid-template-columns:36px 1fr}.time{grid-column:2}.map{grid-template-columns:1fr}}
-</style>
+
 <script defer src="../assets/pixie.js?v=20261004-2"></script>
 
-<link rel="canonical" href="https://ibloud.github.io/inpatient-corridors-review/next-phase/">
+<link rel="canonical" href="https://ceo.loptrlab.com/inpatient-corridors-review/next-phase/">
 <meta name="description" content="An independent release-architecture study mapping a 17-piece cadence into the Break the Grid prototype.">
 <meta property="og:title" content="Next Phase — Release Architecture · Loptr Lab">
 <meta property="og:description" content="An independent release-architecture study mapping a 17-piece cadence into the Break the Grid prototype.">
-<meta property="og:url" content="https://ibloud.github.io/inpatient-corridors-review/next-phase/">
+<meta property="og:url" content="https://ceo.loptrlab.com/inpatient-corridors-review/next-phase/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Break the Grid">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Next Phase — Release Architecture · Loptr Lab">
 <meta name="twitter:description" content="An independent release-architecture study mapping a 17-piece cadence into the Break the Grid prototype.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Next Phase — Release Architecture · Loptr Lab", "url": "https://ibloud.github.io/inpatient-corridors-review/next-phase/", "description": "An independent release-architecture study mapping a 17-piece cadence into the Break the Grid prototype."}</script>
-<script type="application/ld+json" id="site-breadcrumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Break the Grid","item":"https://ibloud.github.io/inpatient-corridors-review/"},{"@type":"ListItem","position":2,"name":"Next Phase","item":"https://ibloud.github.io/inpatient-corridors-review/next-phase/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Next Phase — Release Architecture · Loptr Lab", "url": "https://ceo.loptrlab.com/inpatient-corridors-review/next-phase/", "description": "An independent release-architecture study mapping a 17-piece cadence into the Break the Grid prototype."}</script>
+<script type="application/ld+json" id="site-breadcrumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Break the Grid","item":"https://ceo.loptrlab.com/inpatient-corridors-review/"},{"@type":"ListItem","position":2,"name":"Next Phase","item":"https://ceo.loptrlab.com/inpatient-corridors-review/next-phase/"}]}</script>
+<link rel="stylesheet" href="../assets/interface.css?v=20261226-access">
 </head>
 <body>
-<div class="page">
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="project-nav" aria-label="Project navigation"><a href="../">Break the Grid</a><a href="../corridors/">Play Corridors</a><a href="../interactive/yellow-door/docs/">Yellow Door</a><a href="../review/">Guided review</a></nav>
+<main class="page" id="main" tabindex="-1">
 <header>
 <div class="kicker">Next phase · independent design study</div>
 <h1>Release Architecture</h1>
@@ -129,7 +96,7 @@ a{color:#bbb}a:hover{color:#fff}
 <span>Loptr Lab · Break the Grid · Next Phase</span>
 <a href="../">Back to the project →</a>
 </footer>
-</div>
+</main>
 </body>
 </html>
 
