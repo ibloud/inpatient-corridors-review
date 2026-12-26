@@ -23,7 +23,7 @@ test('all authored pages use one versioned authoritative stylesheet, without run
     assert.equal(links.length,1,file);
     assert.equal(d.querySelectorAll('style').length,0,file);
     assert.equal(path.resolve(path.dirname(file),links[0].getAttribute('href').split('?')[0]),css,file);
-    assert.match(links[0].href, /\?v=20261226-access$/,file);
+    assert.match(links[0].href, file===path.join(root,'johnson/index.html') ? /\?v=20261226-johnson$/ : /\?v=20261226-access$/,file);
   }
   const pixie=fs.readFileSync(path.join(root,'assets/pixie.js'),'utf8');
   assert.doesNotMatch(pixie,/createElement\(["']style["']\)/);
@@ -73,4 +73,17 @@ test('Johnson character and product plan remains discoverable and separate from 
     const source=new JSDOM(fs.readFileSync(path.join(root,from),'utf8')).window.document;
     assert.ok([...source.querySelectorAll('a[href]')].some(a=>path.resolve(path.dirname(path.join(root,from)),a.getAttribute('href'))===path.join(root,'johnson')),from);
   }
+});
+
+
+test('Johnson uses the original owner-supplied visual in the hero, not a duplicate theme or an empty image link',()=>{
+  const {document:d}=new JSDOM(fs.readFileSync(path.join(root,'johnson/index.html'),'utf8')).window;
+  const image=d.querySelector('header.johnson-hero figure.johnson-portrait img');
+  assert.ok(image);
+  assert.equal(image.getAttribute('src'),'../assets/johnson.jpeg');
+  assert.match(image.alt,/red rabbit face emblem/);
+  assert.ok(d.querySelector('.johnson-portrait figcaption a[href$="/docs/JOHNSON.md"]'));
+  const bytes=fs.readFileSync(path.join(root,'assets/johnson.jpeg'));
+  const hash=require('node:crypto').createHash('sha1').update(Buffer.concat([Buffer.from('blob '+bytes.length+'\\0'.replace('\\0','\0')),bytes])).digest('hex');
+  assert.equal(hash,'ec80caebeccae8555c9e38721e177af83c3b2a96');
 });
