@@ -18,7 +18,9 @@ Financial support is optional and sustains infrastructure, maintenance, accessib
 
 ## An independent Loptr Lab systems prototype
 
-**Status — 18 October 2026:** Independent Loptr Lab development continues. A proposed collaboration did not proceed. The public page connects this transition to 50 Ways to Leave Another while preserving adventure access and goodwill. See [current public direction](PUBLIC-DIRECTION-2026-10-18.md). Earlier invitations and artist-led proposals below are historical, not current participation claims.
+**Current status — 29 December 2026:** [Cooperative Corridors](corridors/) and [Yellow Door](interactive/yellow-door/docs/) are playable independent prototypes, not a fully released game. [Brief-to-build checkpoint](PROJECT-BRIEF.md) and [readiness evidence](PROTOTYPE-ASSESSMENT.md) identify the next independent playtest, consent and device accessibility gates.
+
+**October 18 public direction:** Independent Loptr Lab development continues. A proposed collaboration did not proceed. The public page connects this transition to 50 Ways to Leave Another while preserving adventure access and goodwill. See [current public direction](PUBLIC-DIRECTION-2026-10-18.md). Earlier invitations and artist-led proposals below are historical, not current participation claims.
 
 This repository develops a small, playable public-interest project about institutional pressure, autonomy, community care, and system redesign:
 
@@ -63,9 +65,9 @@ Related repositories:
 - **[Compact Card Deck](BREAK-THE-GRID-DECK.md):** a neutral 16-card pressure/support module with a [printable review sheet](BREAK-THE-GRID-DECK.html).
 - **[Original Variant Concept](ORIGINAL-VARIANT-CONCEPT.md):** a dated provenance record preserving how the earlier concept developed. It is not the public-release ruleset.
 
-## What Chris is being asked to consider
+## Historical optional review paths (not current outreach)
 
-Chris is not being asked to take a position on another artist, endorse a finished product, or serve as a mental-health-policy expert. He is invited to evaluate this work separately:
+Chris is not being asked to take a position on another artist, endorse a finished product, or serve as a mental-health-policy expert. The September proposal offered the following independent options; it is retained as historical context, not a current invitation:
 
 1. **Decline** — no further contact or forward-looking use of his name, music, likeness, or implied relationship.
 2. **Private review only** — offer factual or creative feedback without public affiliation.
@@ -76,7 +78,7 @@ A response from one artist never supplies permission for another artist's contri
 
 ## Johnson — production tutor character and product plan
 
-[Read Johnson’s character sheet and staged product plan](johnson/index.html). This is a production reference for an independent music-learning persona, grounded in the current Tarantula scripted tutor and the separate PIXIE private-workflow companion. It does not change the Corridor story, rules, historical artist participation boundaries, or any runtime integration.
+[Read Johnson’s character sheet and staged product plan](johnson/index.html). This is a production reference for an independent music-learning persona, grounded in the current Tarantula scripted tutor and the separate PIXIE private-workflow companion. It does not change the Corridor story, rules, historical artist participation boundaries, or any runtime integration. The separately reviewed [Training #122](https://github.com/Loptr-Lab/training/pull/122) and [Creator OS #78](https://github.com/ibloud/pixie-creator-os/pull/78) demonstrate a local composition workflow; native physical-device acceptance remains unverified.
 
 ## Proposed pilot
 

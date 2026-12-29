@@ -23,7 +23,7 @@ test('all authored pages use one versioned authoritative stylesheet, without run
     assert.equal(links.length,1,file);
     assert.equal(d.querySelectorAll('style').length,0,file);
     assert.equal(path.resolve(path.dirname(file),links[0].getAttribute('href').split('?')[0]),css,file);
-    assert.match(links[0].href, file===path.join(root,'johnson/index.html') ? /\?v=20261226-johnson$/ : /\?v=20261226-access$/,file);
+    assert.match(links[0].href, /\?v=20261229-continuity$/,file);
   }
   const pixie=fs.readFileSync(path.join(root,'assets/pixie.js'),'utf8');
   assert.doesNotMatch(pixie,/createElement\(["']style["']\)/);
@@ -86,4 +86,31 @@ test('Johnson uses the original owner-supplied visual in the hero, not a duplica
   const bytes=fs.readFileSync(path.join(root,'assets/johnson.jpeg'));
   const hash=require('node:crypto').createHash('sha1').update(Buffer.concat([Buffer.from('blob '+bytes.length+'\\0'.replace('\\0','\0')),bytes])).digest('hex');
   assert.equal(hash,'ec80caebeccae8555c9e38721e177af83c3b2a96');
+});
+
+test('visible breadcrumb trails do not compete with four peer destinations; SEO breadcrumbs remain accurate',()=>{
+  for(const file of pages){
+    const {document:d}=new JSDOM(fs.readFileSync(file,'utf8')).window;
+    assert.equal(d.querySelectorAll('nav.breadcrumbs,nav[aria-label="Breadcrumb"]').length,0,file);
+    for(const nav of d.querySelectorAll('nav')) assert.ok(nav.getAttribute('aria-label') || nav.getAttribute('aria-labelledby'),file+' navigation lacks label');
+    const canonical=d.querySelector('link[rel="canonical"]')?.href;
+    const list=d.getElementById('site-breadcrumbs');
+    if(!canonical || canonical===origin) continue;
+    assert.ok(list,file+' missing meaningful SEO breadcrumb');
+    const items=JSON.parse(list.textContent).itemListElement;
+    assert.equal(items[0].item,origin,file);
+    assert.equal(items.at(-1).item,canonical,file);
+    assert.deepEqual(items.map(i=>i.position),items.map((_,i)=>i+1));
+    assert.equal(new Set(items.map(i=>i.item)).size,items.length,file);
+    assert.notEqual(items[0].name,items.at(-1).name,file);
+    assert.ok(items.every(i=>i.name && i.item.startsWith(origin)),file);
+  }
+});
+test('project front door describes playable scope and links authoritative brief, status and readiness',()=>{
+  const {document:d}=new JSDOM(fs.readFileSync(path.join(root,'index.html'),'utf8')).window;
+  const section=d.querySelector('#current-status');assert.ok(section);
+  assert.deepEqual([...section.querySelectorAll('a')].map(a=>a.getAttribute('href')),['PROJECT-BRIEF.html','PROTOTYPE-ASSESSMENT.html','STATUS-AND-PROVENANCE.html']);
+  assert.match(section.textContent,/not finished releases or clinical tools/);
+  const {document:r}=new JSDOM(fs.readFileSync(path.join(root,'review/index.html'),'utf8')).window;
+  assert.equal(r.querySelector('#contact'),null);assert.match(r.querySelector('.altitude').textContent,/playable independent browser prototypes/);
 });

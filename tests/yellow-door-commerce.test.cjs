@@ -72,3 +72,30 @@ test('optional photograph route retains skip and opens the same Ink story',async
   assert.equal(d.getElementById('error').hidden,true);
   dom.window.close();
 });
+
+test('quiet support shows original scene art and final reflection does not erase the closed door',async()=> {
+  const dom=boot(), d=dom.window.document;
+  const select=label=>[...d.querySelectorAll('#choices button')].find(b=>b.textContent===label).click();
+  select('Enter the corridor'); await new Promise(resolve=>setImmediate(resolve));
+  select('Check on Mara instead of discussing the door.');
+  const figure=d.querySelector('.yellow-scene-art');
+  assert.ok(figure); assert.match(figure.querySelector('img').src,/quiet-support-chairs\.webp$/);
+  assert.match(figure.querySelector('img').alt,/chairs/);
+  assert.equal(d.querySelectorAll('.yellow-scene-art').length,1);
+  select('Offer to speak with her privately later.');
+  select('Seek support.');
+  select('Develop shared questions.');
+  assert.match(d.querySelector('#story').textContent,/You leave the corridor with your own account/);
+  assert.doesNotMatch(d.querySelector('#story').textContent,/The yellow door is gone/);
+  select('Helping others.');
+  select('Return to the opening'); select('Enter the corridor'); await new Promise(resolve=>setImmediate(resolve));
+  select('Ignore it and continue down the corridor.'); select('Keep walking.');
+  assert.match(d.querySelector('#story').textContent,/The yellow door remains closed/);
+  assert.match(d.querySelector('#story').textContent,/You leave the corridor with your own account/);
+  assert.equal(d.querySelectorAll('.yellow-scene-art').length,0);
+  const links=[...d.querySelectorAll('#learn-more nav a')];
+  assert.equal(links.length,3);
+  assert.equal(d.querySelector('#game #learn-more'),null);
+  assert.equal(d.querySelector('#learn-more script, #learn-more video, #learn-more iframe'),null);
+  dom.window.close();
+});

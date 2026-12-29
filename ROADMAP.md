@@ -1,5 +1,7 @@
 # Roadmap and Stop Gates
 
+**December 29 checkpoint:** independent Cooperative Corridors board and Yellow Door story prototypes are playable. Stage 2 has a demonstrable browser slice, not the full variant. Stage 3 is the next evidence gate; do not infer completed facilitated sessions, native accessibility sign-off, clinical benefit or award readiness. Historical partner pathways are optional only under fresh written agreement.
+
 ## Stage 0 — Private review
 
 - Deliver this proposal without claiming affiliation.

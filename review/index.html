@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="An interactive review path for mentors, advisors, and qualified collaborators evaluating Break the Grid.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Mentor / Advisor Review — Break the Grid", "url": "https://ceo.loptrlab.com/inpatient-corridors-review/review/", "description": "An interactive review path for mentors, advisors, and qualified collaborators evaluating Break the Grid."}</script>
 <script type="application/ld+json" id="site-breadcrumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Break the Grid","item":"https://ceo.loptrlab.com/inpatient-corridors-review/"},{"@type":"ListItem","position":2,"name":"Mentor / Advisor Review","item":"https://ceo.loptrlab.com/inpatient-corridors-review/review/"}]}</script>
-<link rel="stylesheet" href="../assets/interface.css?v=20261226-access">
+<link rel="stylesheet" href="../assets/interface.css?v=20261229-continuity">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -31,7 +31,7 @@
 <div class="kicker">Loptr Lab · Break the Grid</div>
 <h1>Mentor / Advisor Review</h1>
 <p>A guided front door for people who have questions, expertise, or useful friction to bring to the project.</p>
-<div class="altitude">Current altitude: paper-playtest prototype · expert review · not public-release ready</div>
+<div class="altitude">Current stage: playable independent browser prototypes · expert and accessibility review · not final-release ready</div>
 </header>
 
 <section class="panel notice">
@@ -44,7 +44,7 @@
 <summary>Paid expert review: scope, compensation &amp; sequence</summary>
 <div class="disclosure-content">
 <h2 class="no-top-margin">How this review round works</h2>
-<p><strong>This is paid expert review, not an open-ended volunteer request.</strong> Each reviewer will receive a written scope before beginning, including the lane being reviewed, the questions to examine, what evidence or experience is relevant, the expected deliverable, time boundary, compensation, and how the feedback will be used.</p>
+<p><strong>Formal expert review is a separately scoped paid engagement when funded; optional self-guided feedback below is voluntary.</strong> A formally commissioned reviewer must agree a written scope before beginning, including the lane being reviewed, the questions to examine, what evidence or experience is relevant, the expected deliverable, time boundary, compensation, and how the feedback will be used.</p>
 <p><strong>First gates:</strong> Safety / community care and Accessibility. The accessibility lane should include relevant lived experience where possible; the safety lane should be reviewed by someone qualified to stress-test participatory consent, boundaries, facilitation, and community-care assumptions.</p>
 <p><strong>In parallel:</strong> Rights / provenance can proceed as document review. <strong>Next:</strong> Game / system design and Participant / host experience. <strong>Then:</strong> Replication / facilitation. <strong>Last:</strong> Claims / evidence.</p>
 <p class="muted">No reviewer is represented as confirmed until they have explicitly agreed to the scope. Review feedback does not establish endorsement, affiliation, clinical validation, authorship, or permission to use another person's work.</p>
@@ -84,7 +84,7 @@
 <div class="question"><label for="question">What question does that raise?</label><textarea id="question" placeholder="What would you want clarified, tested, compared, or verified?"></textarea></div>
 <div class="question"><label for="protect">What would you protect?</label><textarea id="protect" placeholder="What should not be lost in the next iteration?"></textarea></div>
 <div class="question"><label for="change">What would you change or test next?</label><textarea id="change" placeholder="A problem, experiment, boundary, or revision—not necessarily a finished solution."></textarea></div>
-<div class="question"><label for="contact">If you want a response, where should it go? <span class="muted">(optional)</span></label><input id="contact" type="text" placeholder="Your preferred contact method"></div>
+<p class="muted">For a public review, use GitHub’s existing reply mechanism. Arrange any private follow-up separately; this form does not ask for contact information.</p>
 <div class="actions"><button class="btn primary" id="copy" type="button">Copy my review</button><a class="btn" href="https://github.com/ibloud/inpatient-corridors-review/issues/new" target="_blank" rel="noreferrer">Open a GitHub issue</a></div>
 <p class="status" id="status" aria-live="polite"></p>
 </section>
@@ -92,7 +92,7 @@
 <section class="panel">
 <h2>What your review can influence</h2>
 <ul class="route-list">
-<li><strong>Gameplay / system:</strong> next paper-playtest iteration, rule clarification, balance tests, or deferred mechanics.</li>
+<li><strong>Gameplay / system:</strong> next browser or paper-playtest iteration, rule clarification, balance tests, or deferred mechanics.</li>
 <li><strong>Participant / host:</strong> front-door language, facilitator materials, and replication documentation.</li>
 <li><strong>Safety / community care:</strong> boundaries, escalation procedures, resource language, and external qualified review.</li>
 <li><strong>Accessibility:</strong> interface, format, pacing, alternative participation modes, and documentation.</li>
@@ -118,7 +118,7 @@ Break the Grid · Independent Loptr Lab prototype · <a href="../">Return to pro
 <script>
 (function(){
 const routes={
-play:{title:"Play / System Design",mode:"GENERATIVE · Find what is missing",intro:"Start with the thing itself. Play if possible; otherwise inspect the rules and prototype. We want to know where the system breaks, surprises, or becomes unclear.",cards:[["Playable rules","../VARIANT-RULES.html","Try the current rule set."],["Prototype assessment","../PROTOTYPE-ASSESSMENT.html","See what is ready for paper playtesting and what remains provisional."],["Original concept","../ORIGINAL-VARIANT-CONCEPT.html","See the provenance of the mechanics."]]},
+play:{title:"Play / System Design",mode:"GENERATIVE · Find what is missing",intro:"Start with the thing itself. Play if possible; otherwise inspect the rules and prototype. We want to know where the system breaks, surprises, or becomes unclear.",cards:[["Play Cooperative Corridors","../corridors/","Try the demonstrated original browser board."],["Prototype assessment","../PROTOTYPE-ASSESSMENT.html","Compare the historical paper readiness assessment with today’s browser prototype."],["Original concept","../ORIGINAL-VARIANT-CONCEPT.html","See the provenance of the mechanics."]]},
 people:{title:"Participant / Host Experience",mode:"GENERATIVE · Find friction in the journey",intro:"Review the experience as a person encountering it without the project history. Where would you know what to do next—and where would you have to reverse-engineer it?",cards:[["Project front door","../","See the current public entry."],["Project brief","../PROJECT-BRIEF.html","Understand the intended experience and audience."],["Event phase","../event/","See the proposed physical/public expression."]]},
 safety:{title:"Safety / Community Care",mode:"EVALUATIVE · Stress-test the boundary",intro:"Read the safeguards as something that must hold under ambiguity, pressure, disagreement, and real-world facilitation—not merely as statements of intent.",cards:[["Rights & safety","../RIGHTS-AND-SAFETY.html","Review the non-negotiable boundaries."],["Project brief","../PROJECT-BRIEF.html","Check the intended audience and design boundaries."],["Event phase","../event/","Stress-test the proposed event context."]]},
 access:{title:"Accessibility",mode:"EVALUATIVE · Find participation barriers",intro:"Look for barriers in interaction, reading, navigation, pacing, sensory load, alternative participation, and the documentation itself. We want concrete observations.",cards:[["Playable prototype","../interactive/","Inspect the current interactive surface."],["Yellow Door","../interactive/yellow-door/docs/","Open the current browser experience."],["Project front door","../","Review navigation and information hierarchy."]]},
@@ -133,7 +133,7 @@ choices.forEach(c=>{c.type="button";c.setAttribute("aria-pressed","false")});
 function choose(key){current=key;const r=routes[key];choices.forEach(c=>{c.classList.toggle("selected",c.dataset.lane===key);c.setAttribute("aria-pressed",String(c.dataset.lane===key))});route.classList.add("active");orient.classList.add("active");feedback.classList.add("active");document.getElementById("routeTitle").textContent=r.title;document.getElementById("routeIntro").textContent=r.intro;document.getElementById("modeText").textContent="Review mode: "+r.mode;document.getElementById("routeCards").innerHTML=r.cards.map(c=>'<div class="track-card"><div class="mode">Suggested entry</div><h3>'+c[0]+'</h3><p>'+c[2]+'</p><a class="btn" href="'+c[1]+'">Open →</a></div>').join("");document.getElementById("primaryDoc").href="#feedback";document.getElementById("routeTitle").focus();}
 choices.forEach(c=>c.addEventListener("click",()=>choose(c.dataset.lane)));
 document.getElementById("reset").addEventListener("click",()=>{route.classList.remove("active");orient.classList.remove("active");feedback.classList.remove("active");choices.forEach(c=>{c.classList.remove("selected");c.setAttribute("aria-pressed","false")});choices[0].focus();});
-document.getElementById("copy").addEventListener("click",async()=>{const r=routes[current];const text="BREAK THE GRID — MENTOR / ADVISOR REVIEW\n\nRoute: "+r.title+"\nMode: "+r.mode+"\n\nOBSERVE\n"+document.getElementById("observe").value+"\n\nQUESTION\n"+document.getElementById("question").value+"\n\nPROTECT\n"+document.getElementById("protect").value+"\n\nCHANGE / TEST NEXT\n"+document.getElementById("change").value+"\n\nCONTACT (optional)\n"+document.getElementById("contact").value;try{await navigator.clipboard.writeText(text);document.getElementById("status").textContent="Review copied to your clipboard. You can paste it into an email, document, or GitHub issue."; }catch(e){document.getElementById("status").textContent="Clipboard access was unavailable. Select and copy your responses manually.";}}); 
+document.getElementById("copy").addEventListener("click",async()=>{const r=routes[current];const text="BREAK THE GRID — MENTOR / ADVISOR REVIEW\n\nRoute: "+r.title+"\nMode: "+r.mode+"\n\nOBSERVE\n"+document.getElementById("observe").value+"\n\nQUESTION\n"+document.getElementById("question").value+"\n\nPROTECT\n"+document.getElementById("protect").value+"\n\nCHANGE / TEST NEXT\n"+document.getElementById("change").value;try{await navigator.clipboard.writeText(text);document.getElementById("status").textContent="Review copied to your clipboard. You can paste it into an email, document, or GitHub issue."; }catch(e){document.getElementById("status").textContent="Clipboard access was unavailable. Select and copy your responses manually.";}});
 })();
 </script>
 </body>

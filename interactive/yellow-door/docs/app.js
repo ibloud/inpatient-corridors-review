@@ -2,6 +2,30 @@ let story = null;
 let started = false;
 let bootTimer = null;
 let musicIndex = 0;
+const seenSceneArt = new Set();
+const sceneArt = {
+  'scene-art:quiet-support': {
+    src: 'images/quiet-support-chairs.webp',
+    alt: 'Two plum-colored chairs with room between them beside a handwritten notice, with a yellow door farther down the quiet corridor.',
+    caption: 'Quiet support · original AI-assisted scene illustration. Listening is a choice.',
+    width: 960, height: 540
+  }
+};
+function appendSceneArt(tags) {
+  for (const tag of tags || []) {
+    const art = sceneArt[tag.trim()];
+    if (!art || seenSceneArt.has(tag)) continue;
+    seenSceneArt.add(tag);
+    const figure = document.createElement('figure');
+    figure.className = 'yellow-manga yellow-scene-art';
+    const img = document.createElement('img');
+    img.src = art.src; img.alt = art.alt; img.width = art.width; img.height = art.height;
+    img.loading = 'lazy'; img.decoding = 'async';
+    img.addEventListener('error', () => { figure.hidden = true; });
+    const caption = document.createElement('figcaption'); caption.textContent = art.caption;
+    figure.append(img, caption); storyContainer.appendChild(figure);
+  }
+}
 
 const musicEncounters = [
   {title:"So The Story Goes...", id:"u1qtyMPokZM", photo:"1790436948050_instaPV(1).jpg",
@@ -333,6 +357,7 @@ function continueStory(shouldScroll) {
 
   while (story.canContinue) {
     const text = story.Continue();
+    appendSceneArt(story.currentTags);
     if (text && text.trim()) {
       const p = document.createElement("p");
       p.className = "story-line";
@@ -413,12 +438,13 @@ function continueStory(shouldScroll) {
 }
 
 function startInkStory() {
+  seenSceneArt.clear();
   storyContainer.innerHTML = "";
   choicesContainer.innerHTML = "";
   errorContainer.hidden = false;
   errorContainer.textContent = "Opening the corridor…";
 
-  fetch("../story/yellow-door-alpha.json?v=20260926-1", {cache: "no-store"})
+  fetch("../story/yellow-door-alpha.json?v=20261229-continuity", {cache: "no-store"})
     .then(function (response) {
       if (!response.ok) throw new Error("Compiled story returned HTTP " + response.status);
       return response.text();

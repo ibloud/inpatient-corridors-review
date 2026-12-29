@@ -10,9 +10,9 @@ The name **Inpatient Corridors** is retained in the repository history as proven
 
 Loptr Lab is continuing the original mechanics, documentation, facilitation model, and accessibility architecture as an independent project. Ren is not a participant. Chris Webby has not approved or endorsed the project and is offered a separate, optional review path.
 
-## Chris-driven hypothesis
+## Historical Chris-inspired hypothesis (not a current invitation)
 
-Subject to Chris Webby's review, correction, and consent, the intended direction is:
+The earlier design hypothesis was preserved for provenance; it is not an active invitation or artist-approved direction:
 
 > A replayable independent-artist pressure lab where people speak plainly, test inherited rules, own the consequences of rupture, build support without surrendering agency, and leave a record that makes the next attempt better.
 
@@ -83,3 +83,11 @@ Adults interested in interactive storytelling, neurodivergence, mental-health hi
 ## Success definition
 
 The pilot succeeds if participants can identify at least one structural cause of crisis, distinguish care from coercion, and name one practical community support—without stigmatizing diagnosis, romanticizing crisis, or presenting artists as clinicians.
+
+## December 29, 2026 — brief-to-build checkpoint
+
+The [Cooperative Corridors](corridors/) original, same-device two-player board and [Yellow Door](interactive/yellow-door/docs/) separate interactive story are publicly accessible **prototypes**. Neither is a full Duet or canonical Veiled Dominion release. The browser board demonstrates the central brief: system pressure changes the space, support projects can change outcomes, and asking for care requires an explicit accept/decline choice. It has six care projects and Continuum/Collapse outcomes; legal advocacy, competitive control and an in-game rule-revision cycle remain brief concepts, not shipped mechanics.
+
+[Guided review](review/) provides opt-in observation, questions and proposed changes. Reviewers can use it as a separate reflective step without sending data or sharing health information. The existing success definition still needs real facilitated evaluation, independent safety review and physical accessibility testing; source tests do not establish clinical benefit or completed pilot sessions.
+
+Johnson's [production learning record](johnson/) explains original music and producer handoff. It is an optional, separate educational pathway, not a prerequisite for play, an artist relationship, a soundtrack license or a medication/treatment tool. Leave the new Creator OS and Training score work in their owning repositories; do not duplicate runtimes here. See [current status and provenance](STATUS-AND-PROVENANCE.md).
