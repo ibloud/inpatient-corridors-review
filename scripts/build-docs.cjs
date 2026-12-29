@@ -54,11 +54,11 @@ for (const name of documents) {
 <html lang="en" class="ic-shared"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(title)} — Break the Grid</title>
 ${seo}
-<link rel="stylesheet" href="assets/interface.css?v=20261226-access"><script defer src="assets/pixie.js?v=20261004-2"></script><script type="application/ld+json" id="site-breadcrumbs">${breadcrumbs}</script>
+<link rel="stylesheet" href="assets/interface.css?v=20261229-access"><script defer src="assets/pixie.js?v=20261004-2"></script><script type="application/ld+json" id="site-breadcrumbs">${breadcrumbs}</script>
 </head>
 <body class="document-page"><a class="skip-link" href="#main">Skip to main content</a>
 <nav class="project-nav" aria-label="Project navigation"><a href="./">Break the Grid</a><a href="./corridors/">Play Corridors</a><a href="./interactive/yellow-door/docs/">Yellow Door</a><a href="./review/">Guided review</a></nav>
-<nav class="return-nav" aria-label="Page shortcuts"><a href="STATUS-AND-PROVENANCE.html">Status &amp; provenance</a></nav>
+${name === 'STATUS-AND-PROVENANCE' ? '' : '<nav class="return-nav" aria-label="Page shortcuts"><a href="STATUS-AND-PROVENANCE.html">Status &amp; provenance</a></nav>'}
 <main id="main" class="document-content" tabindex="-1"><p class="document-label">Project record · Inpatient Corridors</p>
 ${toc}
 <article>${body}</article>

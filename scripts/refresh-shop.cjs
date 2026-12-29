@@ -53,7 +53,7 @@ async function main() {
   ];
   const cards = groups.filter(group=>group.items.length).map(group=>`<section class="catalog-collection" id="${group.id}" aria-labelledby="${group.id}-title"><h3 id="${group.id}-title">${group.name}</h3><p class="status">${group.description}</p><p><a href="${group.url}">View this collection in the store →</a></p><div class="grid catalog-grid">${group.items.map(card).join('\n')}</div></section>`).join('\n');
   const listedProducts = [...products, ...webby, ...jerseys.slice(0,3), ...ren];
-  const schema = JSON.stringify({'@context':'https://schema.org', '@type':'CollectionPage', name:'Daddy’s Little Mortis & Official Inpatient Merchandise', url:'https://ceo.loptrlab.com/inpatient-corridors-review/shop/', description:'Browse Daddy’s Little Mortis and selected official Inpatient merchandise from Chris Webby and Ren. Purchases happen in each seller’s store.', mainEntity:{'@type':'ItemList', itemListElement:listedProducts.map((p,i)=>({'@type':'ListItem', position:i+1, name:p.name, url:p.url}))}}).replace(/</g,'\\u003c');
+  const schema = JSON.stringify({'@context':'https://schema.org', '@type':'CollectionPage', name:'Daddy’s Little Mortis & independent store references', url:'https://ceo.loptrlab.com/inpatient-corridors-review/shop/', description:'Browse Loptr Lab’s artifacts and separate independent artist store references. Purchases happen in each seller’s store; no affiliation is claimed.', mainEntity:{'@type':'ItemList', itemListElement:listedProducts.map((p,i)=>({'@type':'ListItem', position:i+1, name:p.name, url:p.url}))}}).replace(/</g,'\\u003c');
   let html = fs.readFileSync(target, 'utf8');
   const replace = (label, content) => {
     const start = `<!-- ${label}:start -->`, end = `<!-- ${label}:end -->`;

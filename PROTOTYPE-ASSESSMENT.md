@@ -1,5 +1,9 @@
 # Prototype Readiness and Shared-Benefit Assessment
 
+## Historical baseline — original readiness assessment
+
+The initial assessment below predates the independent browser prototypes. Read the current checkpoint at the end before interpreting the historical readiness labels.
+
 ## Decision
 
 The design contains enough material for an immediate paper playtest and enough system definition to begin a two-player Duet implementation. It is not yet ready for public release or award submission.
@@ -79,3 +83,12 @@ These mechanics are original Loptr Lab adaptations. The thematic connection is i
 - Four-player digital implementation: **defer until the core loop is validated**
 - Public release: **not ready; requires testing, partners, permissions, and accessibility review**
 - Award submission: **not ready; requires completed work and documented impact**
+
+## December 29, 2026 — current readiness
+
+- **Demonstrated:** Cooperative Corridors is a separate same-device two-player browser prototype with deterministic pressure/barrier transitions, explicit consent, six shared care projects, undo/save, Continuum and Collapse. Its source tests exercise a legal complete game and consent decline. [Play](corridors/) · [Original scenario rules](corridors/RULES.md).
+- **Demonstrated:** [Yellow Door](interactive/yellow-door/docs/) is a separate browser narrative alpha with choices and endings. It does not transfer game state or establish artist participation.
+- **Independent review next:** [Guided review](review/) captures voluntary local observations for revision; it is not an in-game rule editor or automatically collected impact survey.
+- **Still proposed or not evidenced:** three completed facilitated sessions, validated outcomes against the brief, qualified community-care review, legal advocacy as a playable project, individual-control ending, integrated Duet rules, rule-revision receipts, physical iPad/VoiceOver acceptance and award readiness. Keep four-player/networked play and pinball expansion deferred until the core two-player loop has independent evidence.
+
+The appropriate next step is to play the existing prototype, collect one bounded observation about a rule, care choice or accessibility barrier, and record a proposed revision for consent-led review. Do not add music, participants or a new application to demonstrate progress.

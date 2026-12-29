@@ -1,6 +1,12 @@
 # Status and Provenance
 
-**Updated October 18, 2026; earlier record retained below.**
+**Updated December 29, 2026; earlier records retained below.**
+
+## December 29 — playable prototype and next validation
+
+[Cooperative Corridors](corridors/) and [Yellow Door](interactive/yellow-door/docs/) are accessible public prototypes, distinct from a finished release, a canonical engine or a clinical service. The [project brief](PROJECT-BRIEF.md) and [readiness assessment](PROTOTYPE-ASSESSMENT.md) now distinguish implemented mechanics from deferred concepts, including legal advocacy and in-game revision. The next evidence is a bounded independent playtest, consent and accessibility review, and verifiable corrections through [guided review](review/). No completed three-session pilot or demonstrated health outcome is recorded here.
+
+Johnson’s [learning record](johnson/) is independent of the game. Training #122 and Creator OS #78 are separate reviewable music-learning tools; a browser round trip and unsigned simulator compilation are software evidence, not native iPad acceptance or artist participation. Historical artist references, recordings, photographs and store links remain subject to their own rights; no soundtrack, merchandise permission or current partnership is granted.
 
 ## October 18 public direction
 

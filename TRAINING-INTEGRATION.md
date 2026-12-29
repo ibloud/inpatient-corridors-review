@@ -38,3 +38,7 @@ This document is an educational cross-reference only; it is not a new project re
 ## Proposed maker pathway: Break the Grid Pinball
 
 See [PINBALL-MAKER-PILOT.md](PINBALL-MAKER-PILOT.md) for a scoped paper-to-digital pinball exercise and an optional, separately gated hardware study. It belongs to this independent project while its rules and participation remain provisional. The [Loptr Lab maker pathway index](https://github.com/Loptr-Lab/training/blob/main/docs/tracks/maker-game-systems.md) may point here as a proposal now; it must not claim tested outcomes, a physical cabinet, venue partnership, or artist collaboration. PIXIE may offer an optional learner guide only under the boundaries in [ECOSYSTEM-RELATIONSHIPS.md](ECOSYSTEM-RELATIONSHIPS.md).
+
+## Optional music production learning (separate)
+
+The [Johnson character and product plan](johnson/) points to an original composition practice in [Training review #122](https://github.com/Loptr-Lab/training/pull/122) and [Creator OS review #78](https://github.com/ibloud/pixie-creator-os/pull/78). These are separate tools, not game dependencies or artist participation. The local pitch-editing and browser round-trip and unsigned iOS Simulator build have passed technical checks; native Files/VoiceOver and independent MusicXML/MIDI interchange remain separate acceptance. Do not add a music processor, license or private score to the game.
