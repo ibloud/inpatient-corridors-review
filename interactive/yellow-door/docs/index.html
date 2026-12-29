@@ -30,20 +30,14 @@
 <p class="eyebrow">INPATIENT CORRIDORS · ALPHA</p>
 <h1>The <em>Yellow Door</em></h1>
 <p class="intro">A 15–20 minute interactive narrative about uncertainty, participation, support, and process.</p><nav class="yellow-nav" aria-label="Story navigation"><a href="#game">Play the story</a><a href="https://playitforward.loptrlab.com/adventure/atlas/">Adventure Atlas</a><a href="https://ibloud.github.io/sitemap/">World Map</a></nav>
-<details class="pilot-context" aria-labelledby="pilot-context-title">
-<summary id="pilot-context-title">Independent pilot / development reference</summary>
-<p><strong>The Yellow Door is a separate, self-contained pilot.</strong> It is not part of NOT A TOY, FILTHY YUCK!, or their lore. This pilot was built to learn how Ink can be integrated, how the browser runtime presents choices and endings, and how optional discovery/support can stay separate from a narrative.</p>
-<p>The NOT A TOY phase is a separate project with its own documented lore sources and narrative direction. Yellow Door is referenced here only as a technical/design learning artifact—not a story bridge, sequel, shared universe, or prerequisite. The separate NOT A TOY visual test is a browser prototype; its Ink source remains separately maintained. Compiler validation and production Ink runtime integration are still pending.</p>
-<p><strong>Explore the wider adventure atlas:</strong> The separate Play It Forward narrative reuses the Yellow Door as a fictional navigation threshold. Its optional unofficial Derry chapter demo and listening route remain independent, with no shared story state or lore. This pilot preserves all original Ink choices and ending conditions; the final reflection now respects the differing outcomes.</p>
-<p class="pilot-links"><a href="https://playitforward.loptrlab.com/adventure/atlas/">Adventure Atlas</a> · <a href="https://ibloud.github.io/sitemap/">Loptr Lab world map</a> · <a href="https://ceo.loptrlab.com/sewers-and-shadows-bot/#chapter">A Night in Derry · unofficial chapter demo</a> · <a href="https://github.com/ibloud/sewers-and-shadows-bot/blob/main/docs/CHAPTER-REVIEW.md">Derry development record</a></p>
-<p class="pilot-links"><a href="NOT-A-TOY-INK-ADVENTURE.md">NOT A TOY adventure brief</a> · <a href="../story/not-a-toy-ink-adventure.ink">NOT A TOY Ink source draft</a> · <a href="../../not-a-toy/">NOT A TOY visual test</a> · <a href="NOT-A-TOY-SOURCE-LEDGER.md">NOT A TOY source ledger</a> · <a href="../../../">Break the Grid project</a> · <a href="../../">Interactive Narrative Track</a> · <a href="https://github.com/ibloud/inpatient-corridors-review">Yellow Door pilot source repository</a></p>
-</details>
+
 </header>
 
 <div class="experience">
 <section id="game" aria-label="The Yellow Door story" aria-live="polite" tabindex="0">
 <div id="story"></div>
 <div id="choices" aria-label="Story choices"></div>
+<div id="opening-art" hidden></div>
 <div id="error" role="alert">Loading the Yellow Door runtime…</div>
 </section>
 
@@ -63,6 +57,14 @@
   <p><a class="music-link" href="https://music.apple.com/us/album/sick-sick-soul-vol-1-ep/1847428336" target="_blank" rel="noopener noreferrer">Apple Music ↗</a> · <a class="music-link" href="https://open.spotify.com/album/0ISO7wkMwNnepo80je1udA" target="_blank" rel="noopener noreferrer">Spotify ↗</a> · <a class="music-link" href="https://www.youtube.com/playlist?list=PLHbj3Gti2ieMLX14MIy5xvV0GPYMciUvz" target="_blank" rel="noopener noreferrer">YouTube ↗</a></p>
 </aside>
 </div>
+<details class="pilot-context" aria-labelledby="pilot-context-title">
+<summary id="pilot-context-title">Independent pilot / development reference</summary>
+<p><strong>The Yellow Door is a separate, self-contained pilot.</strong> It is not part of NOT A TOY, FILTHY YUCK!, or their lore. This pilot was built to learn how Ink can be integrated, how the browser runtime presents choices and endings, and how optional discovery/support can stay separate from a narrative.</p>
+<p>The NOT A TOY phase is a separate project with its own documented lore sources and narrative direction. Yellow Door is referenced here only as a technical/design learning artifact—not a story bridge, sequel, shared universe, or prerequisite. The separate NOT A TOY visual test is a browser prototype; its Ink source remains separately maintained. Compiler validation and production Ink runtime integration are still pending.</p>
+<p><strong>Explore the wider adventure atlas:</strong> The separate Play It Forward narrative reuses the Yellow Door as a fictional navigation threshold. Its optional unofficial Derry chapter demo and listening route remain independent, with no shared story state or lore. This pilot preserves all original Ink choices and ending conditions; the final reflection now respects the differing outcomes.</p>
+<p class="pilot-links"><a href="https://playitforward.loptrlab.com/adventure/atlas/">Adventure Atlas</a> · <a href="https://ibloud.github.io/sitemap/">Loptr Lab world map</a> · <a href="https://ceo.loptrlab.com/sewers-and-shadows-bot/#chapter">A Night in Derry · unofficial chapter demo</a> · <a href="https://github.com/ibloud/sewers-and-shadows-bot/blob/main/docs/CHAPTER-REVIEW.md">Derry development record</a></p>
+<p class="pilot-links"><a href="NOT-A-TOY-INK-ADVENTURE.md">NOT A TOY adventure brief</a> · <a href="../story/not-a-toy-ink-adventure.ink">NOT A TOY Ink source draft</a> · <a href="../../not-a-toy/">NOT A TOY visual test</a> · <a href="NOT-A-TOY-SOURCE-LEDGER.md">NOT A TOY source ledger</a> · <a href="../../../">Break the Grid project</a> · <a href="../../">Interactive Narrative Track</a> · <a href="https://github.com/ibloud/inpatient-corridors-review">Yellow Door pilot source repository</a></p>
+</details>
 <section id="credits" class="experience-notes" aria-labelledby="experience-notes-title">
 <h2 id="experience-notes-title">Credits and disclosures</h2>
 <p><strong>The artist leads; AI supports the work.</strong> This independent story and Loptr Lab’s visual readings are not a faithful adaptation of the EP or a statement of the artists’ or photographers’ intent. AI can organize sources, map choices and prepare technical handoffs; it cannot supply artistic meaning or approval. <a href="ARTIST-STARTER.html">Artist starter and limitations</a>.</p>
@@ -161,7 +163,7 @@
       show("Runtime error: Ink browser runtime loaded, but inkjs.Story is unavailable.");
       return;
     }
-    loadScript("app.js?v=20261229-continuity", "Yellow Door application", function () {
+    loadScript("app.js?v=20261229-story-flow", "Yellow Door application", function () {
       if (typeof window.startYellowDoor !== "function") {
         show("Runtime error: Yellow Door application loaded, but its startup function is unavailable.");
       }

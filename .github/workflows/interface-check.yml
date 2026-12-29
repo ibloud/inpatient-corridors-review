@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -17,3 +19,13 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - run: node scripts/build-docs.cjs --check
+      - name: Yellow Door browser reflow and choice focus
+        env:
+          YELLOW_DOOR_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/check-yellow-door-layout.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yellow-door-layout-review
+          path: ${{ runner.temp }}/yellow-door-layout
+          if-no-files-found: warn

@@ -8,7 +8,7 @@ function boot() {
   const dom = new JSDOM(read('docs/index.html'), {url:'https://ibloud.github.io/inpatient-corridors-review/interactive/yellow-door/docs/', runScripts:'outside-only'});
   const w = dom.window;
   w.matchMedia = () => ({matches:false});
-  w.HTMLElement.prototype.scrollTo = w.HTMLElement.prototype.scrollBy = () => {};
+  w.HTMLElement.prototype.scrollTo = w.HTMLElement.prototype.scrollBy = w.HTMLElement.prototype.scrollIntoView = () => {};
   w.HTMLDialogElement.prototype.showModal = function(){this.open=true;};
   w.HTMLDialogElement.prototype.close = function(){this.open=false;this.dispatchEvent(new w.Event('close'));};
   w.fetch = async () => ({ok:true,text:async()=>read('story/yellow-door-alpha.json')});
@@ -98,4 +98,21 @@ test('quiet support shows original scene art and final reflection does not erase
   assert.equal(d.querySelector('#game #learn-more'),null);
   assert.equal(d.querySelector('#learn-more script, #learn-more video, #learn-more iframe'),null);
   dom.window.close();
+});
+
+test('opening artwork stays visible but follows entry choices in reading order; new prose receives focus',async()=>{
+ const dom=boot(),d=dom.window.document;
+ assert.equal(d.getElementById('game').dataset.view,'opening');
+ assert.ok(d.querySelector('#opening-art .yellow-manga img'));
+ assert.ok(d.getElementById('choices').compareDocumentPosition(d.getElementById('opening-art')) & dom.window.Node.DOCUMENT_POSITION_FOLLOWING);
+ d.querySelector('#choices .choice-primary').click(); await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(d.getElementById('opening-art').hidden,true);
+ assert.equal(d.getElementById('game').dataset.view,'story');
+ assert.equal(d.activeElement,d.querySelector('#story .story-line'));
+ const before=d.querySelector('#story').children.length;
+ [...d.querySelectorAll('#choices button')].find(b=>b.textContent==='Ask what happened.').click();
+ assert.ok(d.getElementById('story').children.length>before);
+ assert.equal(d.activeElement,d.getElementById('story').children[before]);
+ assert.equal(d.activeElement.tabIndex,-1);
+ dom.window.close();
 });
