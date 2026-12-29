@@ -35,9 +35,9 @@ The training exercise should work from the repository's original, public-safe na
 
 This document is an educational cross-reference only; it is not a new project requirement.
 
-## Proposed maker pathway: Break the Grid Pinball
+## Maker pathway: Break the Grid Pinball evaluation
 
-See [PINBALL-MAKER-PILOT.md](PINBALL-MAKER-PILOT.md) for a scoped paper-to-digital pinball exercise and an optional, separately gated hardware study. It belongs to this independent project while its rules and participation remain provisional. The [Loptr Lab maker pathway index](https://github.com/Loptr-Lab/training/blob/main/docs/tracks/maker-game-systems.md) may point here as a proposal now; it must not claim tested outcomes, a physical cabinet, venue partnership, or artist collaboration. PIXIE may offer an optional learner guide only under the boundaries in [ECOSYSTEM-RELATIONSHIPS.md](ECOSYSTEM-RELATIONSHIPS.md).
+See [PINBALL-MAKER-PILOT.md](PINBALL-MAKER-PILOT.md) for the original paper-to-digital pinball exercise, the December 29 playable evaluation evidence and an optional, separately gated hardware study. Rules and participation remain provisional, and the public evaluation link is held pending distribution clarification. The [Loptr Lab maker pathway index](https://github.com/Loptr-Lab/training/blob/main/docs/tracks/maker-game-systems.md) may point here and distinguish documented software observations from actual learner outcomes, which are not yet evidenced. No physical cabinet, venue arrangement or formal pilot is approved. PIXIE may offer an optional learner guide only under the boundaries in [ECOSYSTEM-RELATIONSHIPS.md](ECOSYSTEM-RELATIONSHIPS.md).
 
 ## Optional music production learning (separate)
 

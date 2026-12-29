@@ -1,6 +1,6 @@
 # Break the Grid Pinball — community maker pilot
 
-**Status:** proposed training pilot. There is no verified stable pinball build, physical cabinet, committed venue, or artist participation. This document scopes a new original adaptation; it does not replace the existing two-player Duet prototype priority.
+**Status — December 29, 2026:** founder-directed, playable AI-assisted evaluation prototype. A bounded browser review independently exercised some mechanics. Full first-playable acceptance, source/export and distribution review, stable release, physical cabinet, venue and formal training pilot are not approved or evidenced. This independent study does not replace the existing two-player Duet prototype priority.
 
 ## Placement
 
@@ -25,6 +25,18 @@ Can players understand a system that rewards individual survival but makes colle
 - Three Support targets light a Break the Grid opportunity; completing it changes the table state and starts a short multiball. Scores and thresholds are provisional until playtested.
 - A practice mode offers unlimited restarts, no leaderboard, no timer, and an optional ball-speed adjustment. Controls are remappable; status has text equivalents; flashing and sound can be reduced or disabled. Keep game completion possible without audio cues.
 - No third-party music, lyrics, voice, artwork, likeness, or venue marks. The title and thematic mapping require rights/provenance review before public release.
+
+## December 29 — from brief to playable evaluation
+
+The founder directed a disposable digital prototype using the original mechanics and neutral geometric artwork. The evaluator inspected the actual desktop browser experience with ordinary pointer and keyboard interactions (no forced target collision or test hooks). The test is a dated subset, not proof of a released game, a licensed derivative product or user accessibility.
+
+- **Independently observed:** starting state Closed Grid, 3 balls, 0 score, 0/3 Support, +25 bumper text. Pointer hold/release Launch and Pause/Resume worked. Support 3 registered 1/3, score 150 and Creeping Web with +50 bumper text. Left/right controls were pressed but individual flipper impact was not isolated; drain showed score 250, Ball 2 ready and 2 balls left.
+- **Independently observed:** enabling Practice began a fresh untimed run with unlimited balls. Keyboard Space launched, Support 2 registered 1/3 at score 150 and Creeping Web +50, then drain showed Ball 2 ready with unlimited practice balls. Keyboard R cleared score and Support, restored Closed Grid while preserving Practice. Switching Practice off restored three balls. Keyboard pause and independent keyboard flipper effects were not established.
+- **Settings observed, not acceptance:** named controls and layout instructions, selectable ball speeds (55%, 75%, 100%, 120%), sound off, reduced flash on, arrows/Space or A/D/Enter keyboard layouts. The desktop score card wrapped “Unlimited” awkwardly across two lines, a minor reflow observation for the next revision.
+- **Founder-supplied implementation report, not independently repeated:** 32 checks with touch emulation and 32 with keyboard (64 total reported checks). Controlled normal collision feeds exercised distinct Support hits and the Break the Grid opportunity; ordinary launch and drain were also reported. The reported bumper scores were 25/50/100, short multiball three balls to one, fifth ball in practice, 320 CSS px at 200% text, and three corrected defects. Such controlled feeds do not establish ordinary completion of all targets in one human play session, native hardware compatibility, balance or sustained performance.
+- **Outstanding:** independently finish all three Support targets and multiball in one ordinary run; check remapping, pausing via keyboard, no-audio/reduced-flash play, zoom/reflow and real device performance. Arrange consented physical iPad/Safari, native VoiceOver and actual controller testing; preserve documented limitations. No external source/export, engine integration or release package is established.
+
+The evaluation build, screenshots and tool-specific performance information remain in the owner's review record pending distribution and rights clarification. No third-party material or venue arrangement is needed for this lesson. [Return to project home](https://ceo.loptrlab.com/inpatient-corridors-review/#pinball) or [practice the existing maker training pathway](https://loptrlab.com/training/tracks/maker-game-systems.html).
 
 ## Training stages and evidence
 
@@ -52,4 +64,4 @@ The minimum team is a rules designer, digital table author, accessibility/playte
 
 ## Next decision
 
-Proposed next decision: approve a paper design and small digital table exercise as an Inpatient Corridors pilot. The general Loptr Lab training index can link to the proposed exercise now, while outcome claims await learner testing; spin out a dedicated repository only when a maintainable digital release or funded hardware team exists.
+Next decision: retain the small prototype as a reviewable maker exercise and seek the distribution-rights clarification, independent completion tests and reviewer acceptance before approving any public trial or formal program. The existing training index may link to this documented exercise; learner outcome claims await actual learner testing. Keep the original Visual Pinball X handoff and hardware feasibility as separate gates; create a dedicated repository only when a maintainable digital release or funded hardware team exists.

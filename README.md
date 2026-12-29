@@ -18,7 +18,7 @@ Financial support is optional and sustains infrastructure, maintenance, accessib
 
 ## An independent Loptr Lab systems prototype
 
-**Current status — 29 December 2026:** [Cooperative Corridors](corridors/) and [Yellow Door](interactive/yellow-door/docs/) are playable independent prototypes, not a fully released game. [Brief-to-build checkpoint](PROJECT-BRIEF.md) and [readiness evidence](PROTOTYPE-ASSESSMENT.md) identify the next independent playtest, consent and device accessibility gates.
+**Current status — 29 December 2026:** [Cooperative Corridors](corridors/) and [Yellow Door](interactive/yellow-door/docs/) are playable independent prototypes, not a fully released game. [Brief-to-build checkpoint](PROJECT-BRIEF.md) and [readiness evidence](PROTOTYPE-ASSESSMENT.md) identify the next independent playtest, consent and device accessibility gates. The separate [Break the Grid Pinball maker evaluation](PINBALL-MAKER-PILOT.md) now has a playable prototype with a bounded independent browser test; a public trial and formal pilot remain pending. [Project home pinball review](https://ceo.loptrlab.com/inpatient-corridors-review/#pinball).
 
 **October 18 public direction:** Independent Loptr Lab development continues. A proposed collaboration did not proceed. The public page connects this transition to 50 Ways to Leave Another while preserving adventure access and goodwill. See [current public direction](PUBLIC-DIRECTION-2026-10-18.md). Earlier invitations and artist-led proposals below are historical, not current participation claims.
 
