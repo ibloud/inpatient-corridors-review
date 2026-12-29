@@ -56,26 +56,22 @@ const musicLinks = [
 const storyContainer = document.getElementById("story");
 const gameContainer = document.getElementById("game");
 const choicesContainer = document.getElementById("choices");
+const openingArt = document.getElementById("opening-art");
 const errorContainer = document.getElementById("error");
 const stats = document.getElementById("stats");
 const debug = new URLSearchParams(location.search).get("debug") === "1";
 
-function scrollStoryToTop() {
-  if (window.matchMedia("(max-width: 760px)").matches) {
-    gameContainer.scrollIntoView({behavior:"smooth", block:"start"});
-  } else {
-    gameContainer.scrollTo({top:0, behavior:"smooth"});
-  }
+function focusStoryStart(target) {
+  const node = target || storyContainer.firstElementChild || gameContainer;
+  node.tabIndex = -1;
+  node.focus({preventScroll:true});
+  node.scrollIntoView({behavior:"auto", block:"start"});
 }
 
-function scrollStoryToLatest(target) {
-  if (!target) return;
-  if (window.matchMedia("(max-width: 760px)").matches) {
-    target.scrollIntoView({behavior:"smooth", block:"nearest"});
-  } else {
-    const distance = target.getBoundingClientRect().bottom - gameContainer.getBoundingClientRect().bottom;
-    if (distance > 0) gameContainer.scrollBy({top:distance + 18, behavior:"smooth"});
-  }
+function setStoryView(view) {
+  gameContainer.dataset.view = view;
+  openingArt.replaceChildren();
+  openingArt.hidden = view !== "opening";
 }
 
 function fail(message) {
@@ -128,7 +124,8 @@ function addPhotoFallback(photo) {
   });
 }
 
-function renderOpening() {
+function renderOpening(shouldFocus = false) {
+  setStoryView("opening");
   storyContainer.replaceChildren();
   choicesContainer.replaceChildren();
   errorContainer.hidden = true;
@@ -147,7 +144,8 @@ function renderOpening() {
   cap.textContent = "The Yellow Door · manga concept for the fictional threshold, not a literal scene from this independent pilot.";
   img.addEventListener("error", function () { art.hidden = true; });
   art.append(img, cap);
-  storyContainer.append(title, note, art);
+  storyContainer.append(title, note);
+  openingArt.append(art);
   const play = document.createElement("button");
   play.type = "button";
   play.className = "choice choice-primary";
@@ -161,9 +159,11 @@ function renderOpening() {
   choicesContainer.append(play, photos);
   started = true;
   if (bootTimer) { window.clearTimeout(bootTimer); bootTimer = null; }
+  if (shouldFocus) focusStoryStart(title);
 }
 
 function renderMusicEncounter() {
+  setStoryView("encounter");
   const encounter = musicEncounters[musicIndex];
   storyContainer.innerHTML = "";
   choicesContainer.innerHTML = "";
@@ -221,7 +221,6 @@ function renderMusicEncounter() {
     musicIndex += 1;
     if (musicIndex < musicEncounters.length) {
       renderMusicEncounter();
-      scrollStoryToTop();
     } else {
       startInkStory();
     }
@@ -238,6 +237,7 @@ function renderMusicEncounter() {
     window.clearTimeout(bootTimer);
     bootTimer = null;
   }
+  focusStoryStart(heading);
 }
 
 // Public product/variant references checked against each official store on 2026-10-19.
@@ -293,6 +293,7 @@ if (productPreview && previewButton) {
 }
 
 function renderPromo() {
+  setStoryView("promo");
   storyContainer.innerHTML = "";
   choicesContainer.innerHTML = "";
   errorContainer.hidden = true;
@@ -347,10 +348,11 @@ function renderPromo() {
   support.appendChild(guide);
   section.appendChild(support);
   storyContainer.appendChild(section);
-  scrollStoryToTop();
+  focusStoryStart(title);
 }
 
 function continueStory(shouldScroll) {
+  const previousCount = storyContainer.children.length;
   choicesContainer.innerHTML = "";
 
   let linesAdded = 0;
@@ -425,19 +427,21 @@ function continueStory(shouldScroll) {
     const restart = document.createElement("button");
     restart.type = "button"; restart.className = "choice";
     restart.textContent = "Return to the opening";
-    restart.addEventListener("click", renderOpening);
+    restart.addEventListener("click", function () { renderOpening(true); });
     choicesContainer.appendChild(restart);
   }
 
   errorContainer.hidden = true;
 
   if (shouldScroll) {
-    const target = choicesContainer.lastElementChild || storyContainer.lastElementChild;
-    scrollStoryToLatest(target);
+    const target = storyContainer.children[previousCount] || choicesContainer.firstElementChild;
+    if (target && previousCount > 0) target.classList.add("passage-start");
+    focusStoryStart(target);
   }
 }
 
 function startInkStory() {
+  setStoryView("story");
   seenSceneArt.clear();
   storyContainer.innerHTML = "";
   choicesContainer.innerHTML = "";
@@ -455,7 +459,7 @@ function startInkStory() {
       continueStory(false);
       started = true;
       errorContainer.hidden = true;
-      scrollStoryToTop();
+      focusStoryStart();
     })
     .catch(function (error) {
       fail("The corridor could not open. " + (error && error.message ? error.message : String(error)));
