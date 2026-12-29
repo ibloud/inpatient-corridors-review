@@ -1010,3 +1010,8 @@ html.ic-interactive-yellow-door-docs .yellow-learning nav {display:flex; flex-wr
 html.ic-interactive-yellow-door-docs .yellow-learning nav .choice {display:flex; flex:1 1 12rem; width:auto; align-items:center; min-height:48px; margin:0; text-decoration:none; line-height:1.5; color:#f1e6ff; background:#211b32;}
 html.ic-interactive-yellow-door-docs .yellow-learning nav .choice-primary {background:#e5c766; color:#20162a; border-color:#e5c766; font-weight:700;}
 @media(max-width:760px) {html.ic-interactive-yellow-door-docs .yellow-learning {grid-template-columns:minmax(0,1fr);} html.ic-interactive-yellow-door-docs .yellow-learning nav .choice {flex-basis:100%;}}
+
+/* Pinball design fixture: full-width static schematic; no vendor media. */
+html.ic-home .pinball-schematic { margin: 1.25rem 0; min-width: 0; max-width: 100%; }
+html.ic-home .pinball-schematic img { display: block; width: 100%; height: auto; border-radius: 8px; }
+html.ic-home .pinball-schematic figcaption { font-size: 1rem; line-height: 1.7; margin-top: .65rem; overflow-wrap: anywhere; }
