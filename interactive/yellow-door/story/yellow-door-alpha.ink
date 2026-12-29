@@ -224,7 +224,7 @@ Silence changes what people assume.
 -> archive
 
 === caretaker ===
-You sit beside Mara.
+You sit beside Mara. # scene-art:quiet-support
 
 The conversation continues without you.
 
@@ -714,7 +714,7 @@ PARTICIPATION: {Participation}
     You approached the corridor through several modes.
 }
 
-The yellow door is gone.
+You leave the corridor with your own account of what happened.
 
 What remains?
 

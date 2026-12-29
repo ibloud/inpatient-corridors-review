@@ -997,3 +997,16 @@ html.ic-shared .johnson-portrait figcaption { font-size: 1rem; line-height: 1.7;
 @media (min-width: 960px) {
   html.ic-home .start-paths { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
+
+/* Yellow Door optional story artwork and retro-web learning intermission. */
+html.ic-interactive-yellow-door-docs .yellow-scene-art {max-width: 38rem; margin: 1.1rem auto 1.5rem;}
+html.ic-interactive-yellow-door-docs .yellow-learning {display:grid; grid-template-columns:minmax(0, 1fr); gap:1rem; align-items:center; max-width:64rem; margin:2rem auto; padding:clamp(1rem,3vw,1.5rem); border:1px solid #b49e5a; border-radius:.65rem; background:#1b1426; color:var(--text);}
+html.ic-interactive-yellow-door-docs .yellow-learning > img {width:100%; height:auto; display:block; border:1px solid #776d8d; border-radius:.4rem;}
+html.ic-interactive-yellow-door-docs .yellow-learning-copy {min-width:0; overflow-wrap:anywhere;}
+html.ic-interactive-yellow-door-docs .yellow-learning h2 {font:600 clamp(1.45rem,3vw,2rem)/1.25 system-ui,sans-serif; margin:.4rem 0;}
+html.ic-interactive-yellow-door-docs .yellow-learning p {font:1.25rem/1.7 system-ui,sans-serif; margin:.45rem 0;}
+html.ic-interactive-yellow-door-docs .yellow-learning .music-kicker {font-size:.85rem; letter-spacing:.08em; line-height:1.5;}
+html.ic-interactive-yellow-door-docs .yellow-learning nav {display:flex; flex-wrap:wrap; gap:.5rem;}
+html.ic-interactive-yellow-door-docs .yellow-learning nav .choice {display:flex; flex:1 1 12rem; width:auto; align-items:center; min-height:48px; margin:0; text-decoration:none; line-height:1.5; color:#f1e6ff; background:#211b32;}
+html.ic-interactive-yellow-door-docs .yellow-learning nav .choice-primary {background:#e5c766; color:#20162a; border-color:#e5c766; font-weight:700;}
+@media(max-width:760px) {html.ic-interactive-yellow-door-docs .yellow-learning {grid-template-columns:minmax(0,1fr);} html.ic-interactive-yellow-door-docs .yellow-learning nav .choice {flex-basis:100%;}}

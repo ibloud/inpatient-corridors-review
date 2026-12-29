@@ -23,7 +23,7 @@ test('all authored pages use one versioned authoritative stylesheet, without run
     assert.equal(links.length,1,file);
     assert.equal(d.querySelectorAll('style').length,0,file);
     assert.equal(path.resolve(path.dirname(file),links[0].getAttribute('href').split('?')[0]),css,file);
-    assert.match(links[0].href, /\?v=20261229-access$/,file);
+    assert.match(links[0].href, /\?v=20261229-continuity$/,file);
   }
   const pixie=fs.readFileSync(path.join(root,'assets/pixie.js'),'utf8');
   assert.doesNotMatch(pixie,/createElement\(["']style["']\)/);
