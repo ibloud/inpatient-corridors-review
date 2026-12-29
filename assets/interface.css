@@ -983,3 +983,17 @@ html.ic-shared .johnson-portrait figcaption { font-size: 1rem; line-height: 1.7;
 @media screen and (min-width: 52rem) {
   html.ic-shared .johnson-hero { grid-template-columns: minmax(0,1fr) minmax(0,18.75rem); gap: 2rem; }
 }
+
+/* Three useful routes: one primary play action and two quieter alternatives.
+   Tablet pairs the play modes with a full-width feedback action, rather than an empty card slot. */
+@media screen {
+  html.ic-home .start-card:first-child { border-color: #e78a7f; }
+  html.ic-home .start-card { min-width: 0; }
+}
+@media (min-width: 721px) and (max-width: 959px) {
+  html.ic-home .start-paths { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  html.ic-home .start-card:last-child { grid-column: 1/-1; }
+}
+@media (min-width: 960px) {
+  html.ic-home .start-paths { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
