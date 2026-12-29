@@ -26,6 +26,8 @@ Can players understand a system that rewards individual survival but makes colle
 - A practice mode offers unlimited restarts, no leaderboard, no timer, and an optional ball-speed adjustment. Controls are remappable; status has text equivalents; flashing and sound can be reduced or disabled. Keep game completion possible without audio cues.
 - No third-party music, lyrics, voice, artwork, likeness, or venue marks. The title and thematic mapping require rights/provenance review before public release.
 
+The [original planning schematic](assets/break-the-grid-slice-schematic.png) is a neutral Loptr Lab design fixture, not an Aura screenshot or physical cabinet. It preserves the provisional layout and mechanic sequence with no external art, music, likeness or vendor media. The original 1200 × 760 PNG is reproduced unchanged for this teaching record (SHA-256 `0bf5a895842f35375027d2189d39bf87022d653f4e274fa636618941721f5966`).
+
 ## December 29 — from brief to playable evaluation
 
 The founder directed a disposable digital prototype using the original mechanics and neutral geometric artwork. The evaluator inspected the actual desktop browser experience with ordinary pointer and keyboard interactions (no forced target collision or test hooks). The test is a dated subset, not proof of a released game, a licensed derivative product or user accessibility.

@@ -114,3 +114,21 @@ test('project front door describes playable scope and links authoritative brief,
   const {document:r}=new JSDOM(fs.readFileSync(path.join(root,'review/index.html'),'utf8')).window;
   assert.equal(r.querySelector('#contact'),null);assert.match(r.querySelector('.altitude').textContent,/playable independent browser prototypes/);
 });
+
+test('pinball planning visual is the original local schematic, not vendor media',()=>{
+ const {document:d}=new JSDOM(fs.readFileSync(path.join(root,'index.html'),'utf8')).window;
+ const figure=d.querySelector('#pinball figure.pinball-schematic');
+ assert.ok(figure);
+ const image=figure.querySelector('img');
+ assert.equal(image.getAttribute('src'),'assets/break-the-grid-slice-schematic.png');
+ assert.equal(image.getAttribute('width'),'1200');
+ assert.equal(image.getAttribute('height'),'760');
+ assert.match(image.alt,/support targets S1, S2 and S3/);
+ assert.match(figure.querySelector('figcaption').textContent,/Original planning schematic, not an Aura screenshot or physical cabinet/);
+ assert.equal(figure.querySelector('a').getAttribute('href'),image.getAttribute('src'));
+ const bytes=fs.readFileSync(path.join(root,image.getAttribute('src')));
+ assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'),'0bf5a895842f35375027d2189d39bf87022d653f4e274fa636618941721f5966');
+ const stylesheet=fs.readFileSync(css,'utf8');
+ assert.match(stylesheet,/\.pinball-schematic img\s*\{\s*display: block; width: 100%; height: auto;/);
+ assert.equal(d.querySelectorAll('#pinball iframe, #pinball video').length,0);
+});
