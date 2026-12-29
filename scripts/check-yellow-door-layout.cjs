@@ -90,7 +90,7 @@ async function run(){
     if(variant==='current'){
       check(initial,id+' initial');check(opening,id+' opening');
       // At normal text, both opening actions should fit the viewport after the story jump.
-      if(px===16)assert.ok(opening.buttons.every(b=>b.top>=-2&&b.bottom<=h+2),id+' opening choice not in view '+JSON.stringify(opening));
+      if(px===16){assert.ok(opening.buttons.every(b=>b.top>=-2&&b.bottom<=h+2),id+' opening choice not in view '+JSON.stringify(opening));assert.ok(opening.buttons[0].top-opening.story.bottom<=64,id+' opening actions detached from prose '+JSON.stringify(opening));}
     }
     if([390,820].includes(w)&&px===16)await screenshot(id+'-opening');
     await click('Enter the corridor');

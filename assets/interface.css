@@ -544,7 +544,7 @@ html:where(.ic-case-study) { scroll-behavior: smooth; }
 :where(html.ic-interactive-yellow-door-docs) #opening-art[hidden] { display: none; }
 :where(html.ic-interactive-yellow-door-docs) #opening-art { min-width: 0; }
 @media (min-width:38rem) {
-:where(html.ic-interactive-yellow-door-docs) #game[data-view="opening"] { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,32%); grid-template-areas: "story artwork" "choices artwork" "error error"; gap: .5rem 1.25rem; align-items:start; align-content:start; }
+:where(html.ic-interactive-yellow-door-docs) #game[data-view="opening"] { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,32%); grid-template-rows: min-content 1fr auto; grid-template-areas: "story artwork" "choices artwork" "error error"; gap: .5rem 1.25rem; align-items:start; align-content:start; }
 :where(html.ic-interactive-yellow-door-docs) #game[data-view="opening"] #story { grid-area:story; }
 :where(html.ic-interactive-yellow-door-docs) #game[data-view="opening"] #choices { grid-area:choices; }
 :where(html.ic-interactive-yellow-door-docs) #game[data-view="opening"] #opening-art { grid-area:artwork; }
