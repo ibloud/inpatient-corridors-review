@@ -45,9 +45,15 @@ for (const name of documents) {
 <meta property="og:type" content="website">
 <meta property="og:url" content="${escape(url)}">
 <meta property="og:site_name" content="Break the Grid">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escape(title)} — Break the Grid">
 <meta name="twitter:description" content="${escape(description)}">
+<meta property="og:image" content="https://ceo.loptrlab.com/inpatient-corridors-review/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Inpatient Corridors — original Loptr Lab concept review artwork">
+<meta name="twitter:image" content="https://ceo.loptrlab.com/inpatient-corridors-review/assets/social-preview.png">
+<meta name="twitter:image:alt" content="Inpatient Corridors — original Loptr Lab concept review artwork">
 <script type="application/ld+json">${structuredData}</script>`;
   const breadcrumbs = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Break the Grid', item: 'https://ceo.loptrlab.com/inpatient-corridors-review/' }, { '@type': 'ListItem', position: 2, name: title, item: url }] }).replace(/</g, '\\u003c');
   const output = `<!doctype html>

@@ -163,3 +163,27 @@ test('support practice unlocks only after three distinct targets, then resets',(
  assert.equal(target(2).getAttribute('aria-pressed'),'false');
  dom.window.close();
 });
+
+test('every indexed route has one valid share image, matching Twitter card, dimensions and alt text',()=>{
+  for(const file of pages){
+    const {document:d}=new JSDOM(fs.readFileSync(file,'utf8')).window;
+    if(!d.querySelector('link[rel="canonical"]')) continue;
+    const one=(selector)=>{
+      const nodes=d.querySelectorAll(selector);
+      assert.equal(nodes.length,1,file+' '+selector);
+      assert.ok(nodes[0].content.trim(),file+' '+selector+' empty');
+      return nodes[0].content;
+    };
+    const url=one('meta[property="og:image"]');
+    assert.ok(url.startsWith(origin+'assets/'),file);
+    assert.equal(one('meta[name="twitter:image"]'),url,file);
+    assert.equal(one('meta[name="twitter:card"]'),'summary_large_image',file);
+    one('meta[property="og:image:alt"]');
+    one('meta[name="twitter:image:alt"]');
+    const image=fs.readFileSync(path.join(root,url.slice(origin.length)));
+    assert.equal(image.subarray(0,8).toString('hex'),'89504e470d0a1a0a',file);
+    assert.equal(Number(one('meta[property="og:image:width"]')),image.readUInt32BE(16),file);
+    assert.equal(Number(one('meta[property="og:image:height"]')),image.readUInt32BE(20),file);
+    assert.ok(image.readUInt32BE(16)>=1200,file);
+  }
+});
