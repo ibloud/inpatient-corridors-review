@@ -16,6 +16,10 @@ Financial support is optional and sustains infrastructure, maintenance, accessib
 [Full mission and participation terms](https://github.com/ibloud/ibloud.github.io/blob/main/MISSION.md).
 
 
+## Arcade-first release-world direction — January 1, 2027
+
+[Break the Grid project home](https://ceo.loptrlab.com/inpatient-corridors-review/#pinball) places the pinball evaluation first, with a separate untimed three-target rules rehearsal. [Release architecture](next-phase/) maps a character kit to an interactive EP-scale hub and the larger independent album-scale [Rhapsody island blueprint](https://ceo.loptrlab.com/ren-rhapsody/journey.html#island). The existing Corridors board and Yellow Door remain playable. No artist-specific assets, recording, endorsement, additional level or external-game publishing is represented by this organization of the independent work.
+
 ## An independent Loptr Lab systems prototype
 
 **Current status — 29 December 2026:** [Cooperative Corridors](corridors/) and [Yellow Door](interactive/yellow-door/docs/) are playable independent prototypes, not a fully released game. [Brief-to-build checkpoint](PROJECT-BRIEF.md) and [readiness evidence](PROTOTYPE-ASSESSMENT.md) identify the next independent playtest, consent and device accessibility gates. The separate [Break the Grid Pinball maker evaluation](PINBALL-MAKER-PILOT.md) now has a playable prototype with a bounded independent browser test; a public trial and formal pilot remain pending. [Project home pinball review](https://ceo.loptrlab.com/inpatient-corridors-review/#pinball).

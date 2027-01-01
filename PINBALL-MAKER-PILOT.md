@@ -40,6 +40,11 @@ The founder directed a disposable digital prototype using the original mechanics
 
 The evaluation build, screenshots and tool-specific performance information remain in the owner's review record pending distribution and rights clarification. No third-party material or venue arrangement is needed for this lesson. [Return to project home](https://ceo.loptrlab.com/inpatient-corridors-review/#pinball) or [practice the existing maker training pathway](https://loptrlab.com/training/tracks/maker-game-systems.html).
 
+## January 1 — arcade-first release-world review
+A public-facing untimed, local-only target rehearsal makes the three distinct Support targets and mode transitions readable before attempting the physical-motion evaluation. It has no ball physics, scores, sound, timers, purchases, data capture or artist imagery. It does not validate the separate Aura table. Preserve the full original table mechanics when revising its private build: test the ordinary three-target completion, multiball, remapping and pause/resume without test hooks. A neutral charcoal, teal, coral and amber reskin may support readability; use labels and shape, never color alone. Do not share the private Slice as a released product without the distribution decision.
+
+The planned island layout puts an arrival hub next to arcade, story, strategy and learning routes; only the existing independently documented browser prototypes are offered today. [Release architecture](next-phase/) and [Rhapsody island blueprint](https://ceo.loptrlab.com/ren-rhapsody/journey.html#island) show the scaling direction. A genuine UEFN version requires supported asset import, its own device/Verse logic and validation. Reuse owned GLB assets where available; no unverified automatic export, shared progress, music or character permission.
+
 ## Training stages and evidence
 
 | Stage | Learner exercise | Exit evidence |

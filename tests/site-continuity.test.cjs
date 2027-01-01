@@ -23,7 +23,7 @@ test('all authored pages use one versioned authoritative stylesheet, without run
     assert.equal(links.length,1,file);
     assert.equal(d.querySelectorAll('style').length,0,file);
     assert.equal(path.resolve(path.dirname(file),links[0].getAttribute('href').split('?')[0]),css,file);
-    assert.match(links[0].href, /\?v=20261229-continuity$/,file);
+    assert.match(links[0].href, /\?v=20270101-arcade$/,file);
   }
   const pixie=fs.readFileSync(path.join(root,'assets/pixie.js'),'utf8');
   assert.doesNotMatch(pixie,/createElement\(["']style["']\)/);
@@ -131,4 +131,35 @@ test('pinball planning visual is the original local schematic, not vendor media'
  const stylesheet=fs.readFileSync(css,'utf8');
  assert.match(stylesheet,/\.pinball-schematic img\s*\{\s*display: block; width: 100%; height: auto;/);
  assert.equal(d.querySelectorAll('#pinball iframe, #pinball video').length,0);
+});
+
+test('arcade-first homepage keeps all existing paths and public rehearsal independent',()=>{
+ const d=new JSDOM(fs.readFileSync(path.join(root,'index.html'),'utf8')).window.document;
+ const arcade=d.getElementById('pinball'), paths=d.querySelector('.start-paths');
+ assert.ok(arcade.compareDocumentPosition(paths)&d.defaultView.Node.DOCUMENT_POSITION_FOLLOWING);
+ assert.ok(d.querySelector('.arcade-primary[href="#support-rehearsal"]'));
+ assert.equal(d.querySelectorAll('.start-paths a').length,3);
+ assert.ok(d.querySelector('a[href="next-phase/#release-world"]'));
+ assert.ok(d.querySelector('a[href="https://ceo.loptrlab.com/ren-rhapsody/journey.html#island"]'));
+ assert.doesNotMatch(d.body.innerHTML,/play\.tryaura\.dev|Webby_Player_Evolves/);
+ assert.ok(d.querySelector('#support-rehearsal').textContent.includes('untimed'));
+});
+test('support practice unlocks only after three distinct targets, then resets',()=>{
+ const dom=new JSDOM(fs.readFileSync(path.join(root,'index.html'),'utf8'),{runScripts:'outside-only'});
+ const d=dom.window.document;
+ dom.window.eval(fs.readFileSync(path.join(root,'assets/arcade-rehearsal.js'),'utf8'));
+ const state=d.getElementById('rehearsal-state'), finish=d.getElementById('rehearsal-break'), target=n=>d.querySelector('[data-support="'+n+'"]');
+ assert.match(state.textContent,/Closed Grid.*0 of 3/);
+ finish.click(); assert.equal(finish.getAttribute('aria-disabled'),'true');
+ target(2).click(); target(2).click();
+ assert.match(state.textContent,/Creeping Web.*1 of 3/);
+ target(1).click(); assert.match(state.textContent,/2 of 3/);
+ target(3).click(); assert.match(state.textContent,/Shattered Boundary.*3 of 3/);
+ assert.equal(finish.getAttribute('aria-disabled'),'false');
+ finish.click(); assert.match(state.textContent,/real table would begin short multiball/);
+ assert.equal(finish.getAttribute('aria-disabled'),'true');
+ d.getElementById('rehearsal-reset').click();
+ assert.match(state.textContent,/Closed Grid.*0 of 3/);
+ assert.equal(target(2).getAttribute('aria-pressed'),'false');
+ dom.window.close();
 });

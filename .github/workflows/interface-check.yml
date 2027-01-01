@@ -19,6 +19,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - run: node scripts/build-docs.cjs --check
+      - name: Arcade and release-world responsive review
+        run: node scripts/check-arcade-layout.cjs
       - name: Yellow Door browser reflow and choice focus
         env:
           YELLOW_DOOR_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
