@@ -1031,3 +1031,50 @@ html.ic-interactive-yellow-door-docs .yellow-learning nav .choice-primary {backg
 html.ic-home .pinball-schematic { margin: 1.25rem 0; min-width: 0; max-width: 100%; }
 html.ic-home .pinball-schematic img { display: block; width: 100%; height: auto; border-radius: 8px; }
 html.ic-home .pinball-schematic figcaption { font-size: 1rem; line-height: 1.7; margin-top: .65rem; overflow-wrap: anywhere; }
+
+/* Arcade-first project home and release architecture: retain the local palette,
+   actual schematic proportions and one authoritative stylesheet. */
+html.ic-home .arcade-heading { text-align:left; padding:clamp(1.25rem,3vw,2rem) 0 0; }
+html.ic-home .arcade-heading .header-sub { font-size:1.25rem; }
+html.ic-home .arcade-heading .header-rule { margin-bottom:1rem; }
+html.ic-home .arcade-kicker, html.ic-next-phase .release-route article > span { color:#f2c16b; font-size:.875rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; line-height:1.4; margin:0 0 .5rem; }
+html.ic-home .arcade-hero { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; }
+html.ic-home .arcade-hero > *, html.ic-home .arcade-ladder > *, html.ic-next-phase .release-route > * { min-width:0; overflow-wrap:anywhere; }
+html.ic-home .arcade-intro h2 { border:0; padding:0; margin:.35rem 0 1rem; font-size:clamp(1.7rem,4vw,2.65rem); line-height:1.2; }
+html.ic-home .arcade-intro p, html.ic-home .arcade-rehearsal p, html.ic-home .arcade-ladder p:not(.arcade-kicker), html.ic-home .arcade-modes p { max-width:none; font-size:1.25rem; line-height:1.7; }
+html.ic-home .arcade-intro .arcade-status { color:#f0d6b0; font-size:1rem; line-height:1.6; }
+html.ic-home .arcade-hero .pinball-schematic { margin:0; align-self:start; }
+html.ic-home .arcade-actions { display:flex; flex-wrap:wrap; gap:.65rem; align-items:stretch; margin:1rem 0; }
+html.ic-home :is(.arcade-action,.arcade-rehearsal button) { flex:1 1 13rem; display:flex; align-items:center; justify-content:center; text-align:center; min-width:0; min-height:48px; border:1px solid #827c70; border-radius:.5rem; background:#22211e; color:#f5f1e8; font:600 1.05rem/1.4 system-ui,sans-serif; padding:.7rem 1rem; overflow-wrap:anywhere; text-decoration:none; cursor:pointer; }
+html.ic-home .arcade-action.arcade-primary, html.ic-home .arcade-rehearsal button[aria-pressed="true"] { background:#eebc73; color:#20170d; border-color:#eebc73; }
+html.ic-home .arcade-rehearsal button[aria-disabled="true"] { background:#272727; color:#bdbdbd; border-color:#686868; }
+html.ic-home :is(.arcade-action,.arcade-rehearsal button):focus-visible { outline:3px solid #f2c16b; outline-offset:3px; }
+html.ic-home .arcade-modes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.75rem; grid-column:1/-1; }
+html.ic-home .arcade-modes article, html.ic-home .arcade-ladder article { min-width:0; padding:1rem; background:#181818; border:1px solid #56534c; border-radius:.65rem; }
+html.ic-home .arcade-modes article:nth-child(1) { border-top:4px solid #c98b79; }
+html.ic-home .arcade-modes article:nth-child(2) { border-top:4px solid #56b7aa; }
+html.ic-home .arcade-modes article:nth-child(3) { border-top:4px solid #eebc73; }
+html.ic-home .arcade-modes h3, html.ic-home .arcade-ladder h3 { font-size:1.35rem; line-height:1.25; margin:0 0 .5rem; }
+html.ic-home .arcade-modes p, html.ic-home .arcade-ladder p { margin:0 0 .6rem; }
+html.ic-home .arcade-rehearsal { grid-column:1/-1; padding:clamp(.75rem,2vw,1.25rem); background:#181b1a; border:1px solid #597b73; border-radius:.75rem; }
+html.ic-home .arcade-rehearsal h2 { margin:0 0 .7rem; border-color:#56b7aa; }
+html.ic-home .support-targets { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.65rem; }
+html.ic-home #rehearsal-state { color:#fff; font-weight:600; }
+html.ic-home #rehearsal-controls[hidden] { display:none; }
+html.ic-home .arcade-ladder { display:grid; grid-template-columns:minmax(0,1fr); gap:.75rem; margin:1rem 0; }
+html.ic-home .arcade-ladder a { display:inline-block; min-height:48px; padding:.4rem 0; color:#f4cf9e; text-decoration:underline; text-underline-offset:.2rem; }
+html.ic-home .start-card:first-child { border-color:#505050; }
+html.ic-home .start-card:hover { border-color:#e78a7f; }
+html.ic-next-phase .release-lede, html.ic-next-phase #release-world p { max-width:none; font-size:1.25rem; line-height:1.7; color:#c6c6c6; }
+html.ic-next-phase header .lede { font-size:1.25rem; line-height:1.7; max-width:none; color:#c6c6c6; }
+html.ic-next-phase .release-route { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; margin:1rem 0 1.5rem; }
+html.ic-next-phase .release-route article { display:flex; flex-direction:column; padding:1rem; background:#181818; border:1px solid #56534c; border-radius:.65rem; }
+html.ic-next-phase .release-route article h3 { font-size:1.35rem; line-height:1.3; margin:.5rem 0; color:#f0f0f0; }
+html.ic-next-phase .release-route article a { align-self:flex-start; display:inline-block; min-height:48px; padding:.4rem 0; color:#f4cf9e; text-underline-offset:.2rem; }
+@media(min-width:48rem) {
+  html.ic-home .arcade-ladder, html.ic-next-phase .release-route { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  html.ic-next-phase .release-route article:last-child { grid-column:1/-1; }
+}
+@media(min-width:60rem) {
+  html.ic-home .arcade-hero { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1.25rem; align-items:start; }
+}

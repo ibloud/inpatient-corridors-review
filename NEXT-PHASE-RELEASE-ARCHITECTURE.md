@@ -8,6 +8,13 @@ The supplied 17-video sequence is used as a structural reference: a sequence tha
 
 The public site does **not** reproduce protected recordings, lyrics, artwork, footage, or artist branding. The implementation below preserves the structural lesson rather than presenting third-party material as project assets.
 
+## January 1 direction — playable attraction to interactive EP
+The arcade is now the primary public orientation; the independent board and Yellow Door remain playable alternatives. The untimed Support rehearsal demonstrates distinct targets and a rules-change opportunity, not actual flipper/ball physics. The existing private pinball evaluation remains subject to its distribution gate.
+
+Use a five-beat release world: arrival, first attraction, story interruption, cooperative strategy and reflection/free exit. Only the existing browser experiences are playable; the 3D island and additional chapters are proposals. The separately owned [Rhapsody island blueprint](https://ceo.loptrlab.com/ren-rhapsody/journey.html#island) is an example of the larger album-scale concept, not an official artist game. The [Adventure Atlas](https://playitforward.loptrlab.com/adventure/atlas/#webbys-world) links independent destinations, not a shared runtime.
+
+For production: a ScreenWeaver storyboard, Intangible graybox, owned Blender GLB, an Aura Slice and a separate tested UEFN implementation if needed. An asset import is not a behavior transfer. Use no private character sheet, recording, third-party logo, artist participation claim, tracking or forced enrolment. Refer to [pinball evidence](PINBALL-MAKER-PILOT.md) and [rights and safety](RIGHTS-AND-SAFETY.md).
+
 ## The 17-piece cadence
 
 | # | Structural role | Reference duration |

@@ -9,11 +9,19 @@ const url = 'https://ibloud.github.io/inpatient-corridors-review/';
 function page(p) { return new JSDOM(read(p), { url: url + p, runScripts: 'outside-only' }); }
 test('homepage has distinct working cooperative game, story and review entries before historical context', () => {
   const { document: d } = page('index.html').window;
-  assert.deepEqual([...d.querySelectorAll('.start-card')].map(a => a.getAttribute('href')), ['corridors/', 'interactive/yellow-door/docs/', 'review/']);
+  assert.deepEqual([...d.querySelectorAll('.start-card')].map(a => a.getAttribute('href')), ['interactive/yellow-door/docs/', 'corridors/', 'review/']);
   assert.equal(d.querySelector('iframe'), null); // Historical embeds no longer occupy the public front page.
   for (const a of d.querySelectorAll('a[href]')) {
     const href = a.getAttribute('href');
-    if (!/^(https?:|#)/.test(href)) assert.ok(fs.existsSync(path.join(root, href)), href);
+    if (!/^(https?:|#)/.test(href)) {
+      const [relative, fragment] = href.split('#');
+      const target = path.join(root, relative);
+      assert.ok(fs.existsSync(target), href);
+      if (fragment) {
+        const file = fs.statSync(target).isDirectory() ? path.join(target, 'index.html') : target;
+        assert.ok(new JSDOM(fs.readFileSync(file,'utf8')).window.document.getElementById(fragment),href);
+      }
+    }
   }
   for (const a of d.querySelectorAll('a[href^="#"]')) assert.ok(d.getElementById(a.hash.slice(1)), a.href);
 });
